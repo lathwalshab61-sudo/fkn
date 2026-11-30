@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'on-primary-fixed-variant': '#004f58', 'on-primary-fixed': '#001f24', 'tertiary': '#ffe7e5', 'tertiary-fixed': '#ffdad7', 'tertiary-fixed-dim': '#ffb3ad', 'background': '#0e141c', 'on-background': '#dde3ee', 'primary-container': '#00e5ff', 'primary': '#c3f5ff', 'on-surface-variant': '#bac9cc', 'surface': '#0e141c', 'inverse-on-surface': '#2b3139', 'secondary-fixed-dim': '#98cbff', 'surface-container-high': '#242a33', 'on-primary': '#00363d', 'surface-container-highest': '#2f353e', 'on-primary-container': '#00626e', 'on-error-container': '#ffdad6', 'surface-dim': '#0e141c', 'outline-variant': '#3b494c', 'on-secondary-container': '#003558', 'surface-tint': '#00daf3', 'surface-variant': '#2f353e', 'primary-fixed-dim': '#00daf3', 'inverse-primary': '#006875', 'on-secondary-fixed': '#001d33', 'surface-container': '#1a2028', 'error': '#ffb4ab', 'on-error': '#690005', 'on-tertiary-container': '#b1121f', 'secondary': '#98cbff', 'on-tertiary': '#68000a', 'error-container': '#93000a', 'primary-fixed': '#9cf0ff', 'surface-bright': '#343a42', 'secondary-container': '#00a2fd', 'on-surface': '#dde3ee', 'on-tertiary-fixed': '#410004', 'tertiary-container': '#ffc1bc', 'secondary-fixed': '#cfe5ff', 'surface-container-low': '#161c24', 'on-tertiary-fixed-variant': '#930013', 'inverse-surface': '#dde3ee', 'on-secondary-fixed-variant': '#004a77', 'outline': '#849396', 'surface-container-lowest': '#090f16', 'on-secondary': '#003354' }, 'borderRadius': { 'DEFAULT': '0.125rem', 'lg': '0.25rem', 'xl': '0.5rem', 'full': '0.75rem' }, 'spacing': { 'space-xs': '0.25rem', 'space-lg': '1.5rem', 'gutter': '1.5rem', 'margin-mobile': '1rem', 'gutter-mobile': '0.75rem', 'space-xl': '2.5rem', 'space-md': '1rem', 'margin': '2rem', 'space-sm': '0.5rem' }, 'fontFamily': { 'headline-lg-mobile': ['Space Grotesk'], 'headline-lg': ['Space Grotesk'], 'code-lg': ['JetBrains Mono'], 'label-md': ['Inter'], 'label-tag': ['JetBrains Mono'], 'headline-xl-mobile': ['Space Grotesk'], 'headline-sm': ['Space Grotesk'], 'code-sm': ['JetBrains Mono'], 'body-md': ['Inter'], 'headline-xl': ['Space Grotesk'], 'body-lg': ['Inter'], 'body-sm': ['Inter'], 'headline-md': ['Space Grotesk'] }, 'fontSize': { 'headline-lg-mobile': ['24px', { 'lineHeight': '32px', 'letterSpacing': '-0.01em', 'fontWeight': '600' }], 'headline-lg': ['32px', { 'lineHeight': '40px', 'letterSpacing': '-0.01em', 'fontWeight': '600' }], 'code-lg': ['14px', { 'lineHeight': '20px', 'letterSpacing': '0.02em', 'fontWeight': '500' }], 'label-md': ['12px', { 'lineHeight': '16px', 'letterSpacing': '0.04em', 'fontWeight': '600' }], 'label-tag': ['10px', { 'lineHeight': '14px', 'letterSpacing': '0.08em', 'fontWeight': '600' }], 'headline-xl-mobile': ['32px', { 'lineHeight': '40px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'headline-sm': ['18px', { 'lineHeight': '24px', 'fontWeight': '600' }], 'code-sm': ['11px', { 'lineHeight': '16px', 'letterSpacing': '0.05em', 'fontWeight': '500' }], 'body-md': ['14px', { 'lineHeight': '22px', 'fontWeight': '400' }], 'headline-xl': ['48px', { 'lineHeight': '56px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'body-lg': ['16px', { 'lineHeight': '26px', 'fontWeight': '400' }], 'body-sm': ['12px', { 'lineHeight': '18px', 'fontWeight': '400' }], 'headline-md': ['22px', { 'lineHeight': '28px', 'fontWeight': '600' }] } } } };</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="w-full bg-error-container text-on-error-container px-space-md py-space-xs flex items-center justify-between text-code-sm font-code-sm tracking-wide"><div class="max-w-7xl mx-auto w-full px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="flex h-2 w-2 rounded-full bg-error animate-ping"></span><span class="uppercase font-label-tag text-label-tag tracking-wider bg-on-error text-error px-1.5 py-0.5 rounded">VERIFIED ADVISORY</span><span class="text-on-error-container font-medium truncate">National Cyber Fraud Alert on AI Voice Spoofing | Stay vigilant</span></div><button aria-label="Dismiss alert" class="text-on-error-container hover:text-error transition-colors flex items-center" type="button"><span class="material-symbols-outlined text-[16px]">close</span></button></div></div><div class="h-20 max-w-7xl mx-auto px-space-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-shrink-0"><img alt="FKN Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXHJAIVz1B5s0UwH0MlXI5edifyruYMYlpKebO6Dfp591JYDtp1xtTEefb0zwYp9OfNfQuiPN5CGQlV6iwwzXnLfJA__G9yplQ0hBphVTIyDgB3TuINDEMXUX4UNJhxtCWMi4myVy9Y3KPlyzI6dR_xTCKCqW_1qADDIiDhzqaIlHTtseAmAd9ZONwlsK8rcNW_aI_D_ecd4JOFqRV_6mZ-yk0xqJcsN7jigCR0jA"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight uppercase leading-none">FKN</span><span class="font-code-sm text-code-sm text-on-surface-variant tracking-wider leading-tight hidden sm:inline">Forensic Knowledge Network</span><span class="font-label-tag text-label-tag text-primary-fixed-dim uppercase tracking-widest hidden md:inline">Knowledge. Awareness. Safety.</span></div></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-primary font-semibold rounded"><a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-space-sm py-1.5 rounded transition-all font-body-sm text-body-sm" data-path="home-hub" href="#">Home Hub</a><a aria-current="page" class="px-space-sm py-1.5 transition-all bg-surface-container-high text-primary font-semibold rounded" data-path="forensic-academy" href="#">Forensic Academy</a><a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-space-sm py-1.5 rounded transition-all font-body-sm text-body-sm" data-path="crime-statistics-area-dashboard" href="#">Crime Statistics &amp; Dashboard</a><a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-space-sm py-1.5 rounded transition-all font-body-sm text-body-sm" data-path="emergency-helplines" href="#">Emergency Helplines</a><a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-space-sm py-1.5 rounded transition-all font-body-sm text-body-sm" data-path="news-wire-safety-advisories" href="#">News Wire &amp; Advisories</a></nav><div class="flex items-center gap-space-sm flex-shrink-0"><button class="hidden sm:flex items-center gap-1.5 px-space-sm py-1.5 rounded bg-surface-container-high text-on-surface hover:text-primary transition-colors font-code-sm text-code-sm" type="button"><span class="material-symbols-outlined text-[16px]">my_location</span><span>Search Area</span></button><a class="flex items-center gap-1 px-space-sm py-1.5 rounded bg-error-container text-on-error-container hover:bg-on-error hover:text-error transition-all font-label-md text-label-md uppercase tracking-wider shadow-[0_0_12px_rgba(239,68,68,0.25)]" data-path="emergency-helplines" href="#"><span class="material-symbols-outlined text-[16px]">emergency</span><span class="font-bold">911 / 112 Alert</span></a><div class="hidden lg:flex items-center gap-space-xs px-2 py-1 rounded bg-surface-container text-secondary text-label-tag font-label-tag uppercase tracking-widest"><span class="material-symbols-outlined text-[14px]">verified_user</span><span>Portal Officer</span></div><div class="relative flex items-center pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_0_0_1px_rgba(0,229,255,0.3)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDyFzAhXtHzuprkJlpf2ZakJRdxwpApiWU2tVJdzjDqVhstw9GcN6JQFl6T9pLZyxIEDJ4QUSvBvLrYtUCAjvZN6xDwHsH6CCjJz0SQqddHl7ZaajUFYZfYtxDWsYJ5_wKA4bD2GDWJiOdpOHFtPgNXrQ2PUBxgtaIRd3hInjd1dGNDCQoZ4RBvlXlGNkPrxWlDifEkPvrMbeNi4idz5WgTfVwki7rwYGE1f0xZ9g"/></div></div></div></header><main class="w-full pt-28 bg-surface"><div class="flex flex-col w-full">
+<div class="max-w-7xl mx-auto w-full px-space-md py-space-lg flex flex-col gap-space-xl">
+<!-- ACADEMY HERO / HEADER & SEARCH -->
+<div class="relative overflow-hidden bg-surface-container-low rounded-xl p-space-lg sm:p-space-xl shadow-xl">
+<div class="absolute -right-24 -top-24 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -left-12 -bottom-12 w-64 h-64 bg-secondary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-space-md max-w-4xl">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-tag text-label-tag tracking-widest uppercase">
+            PUBLIC PEDAGOGY // ACCREDITED FORENSIC REPOSITORY
+          </span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-on-surface-variant font-code-sm text-code-sm">STANDARD 17025 COMPLIANT</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight font-bold">
+          Forensic Knowledge Academy: Demystifying the Science of Justice
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed max-w-3xl">
+          Real forensics is not Hollywood fiction. There are no instant three-second computer searches or magic audio cleanups. Here, we translate intricate laboratory instrumentation, chain-of-custody protocols, and chemical reagents into transparent, accessible civic science.
+        </p>
+<!-- Search Bar & Realtime Topic Filtering -->
+<div class="mt-space-sm flex flex-col sm:flex-row gap-space-sm items-stretch">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline-variant text-[20px]">
+              fingerprint
+            </span>
+<input class="w-full bg-surface-container-lowest text-on-surface pl-11 pr-4 py-3 rounded text-body-md font-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high transition-all shadow-inner" id="academy-search" placeholder="Search topics (e.g., PCR DNA, striation marks, latent prints, metadata)..." type="text"/>
+</div>
+<button class="px-space-lg py-3 rounded bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider font-semibold hover:bg-primary transition-all flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,229,255,0.25)] flex-shrink-0" onclick="triggerSearch()" type="button">
+<span class="material-symbols-outlined text-[18px]">csv</span>
+<span>Index Lookup</span>
+</button>
+</div>
+<!-- Filterable Topic Tabs -->
+<div class="flex flex-wrap gap-1.5 pt-space-xs" id="discipline-tabs">
+<button class="category-pill active-pill px-3 py-1.5 rounded bg-primary text-on-primary font-code-sm text-code-sm uppercase tracking-wider transition-all font-semibold" data-cat="all" onclick="filterCategory('all', this)">
+            All Disciplines (8)
+          </button>
+<button class="category-pill px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-code-sm text-code-sm uppercase tracking-wider transition-all" data-cat="physical" onclick="filterCategory('physical', this)">
+            Physical Evidence
+          </button>
+<button class="category-pill px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-code-sm text-code-sm uppercase tracking-wider transition-all" data-cat="biological" onclick="filterCategory('biological', this)">
+            Biological &amp; DNA
+          </button>
+<button class="category-pill px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-code-sm text-code-sm uppercase tracking-wider transition-all" data-cat="digital" onclick="filterCategory('digital', this)">
+            Digital &amp; Cyber
+          </button>
+<button class="category-pill px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-code-sm text-code-sm uppercase tracking-wider transition-all" data-cat="chemical" onclick="filterCategory('chemical', this)">
+            Chemical &amp; Toxicology
+          </button>
+<button class="category-pill px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary font-code-sm text-code-sm uppercase tracking-wider transition-all" data-cat="ballistics" onclick="filterCategory('ballistics', this)">
+            Ballistics &amp; CSI
+          </button>
+</div>
+</div>
+</div>
+<!-- CSI TIMELINE BANNER: THE GOLDEN HOUR -->
+<div class="bg-surface-container rounded-xl p-space-md sm:p-space-lg shadow-lg flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded bg-primary-container/20 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">hourglass_top</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight uppercase">
+              The Golden Hour of Crime Scene Investigation
+            </h2>
+<p class="font-code-sm text-code-sm text-on-surface-variant">
+              Initial 60 minutes determine physical integrity, baseline contamination prevention, and chain validity.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-lowest text-primary-fixed-dim font-code-sm text-code-sm">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>ISO 17020 Crime Scene Protocol</span>
+</div>
+</div>
+<!-- 5 Step Timeline Ribbon -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-space-xs pt-space-xs">
+<!-- Step 1 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high p-space-md rounded transition-all flex flex-col gap-space-xs relative group">
+<div class="flex items-center justify-between">
+<span class="font-code-lg text-code-lg text-primary font-bold">01</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors">fence</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Securing the Scene</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+            Cordoning perimeter boundaries. Zero unauthorized entry. Establishing single contaminated entry path.
+          </p>
+<div class="mt-auto pt-2 font-code-sm text-code-sm text-outline">Priority: Isolation</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high p-space-md rounded transition-all flex flex-col gap-space-xs relative group">
+<div class="flex items-center justify-between">
+<span class="font-code-lg text-code-lg text-primary font-bold">02</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors">photo_camera</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Forensic Photography &amp; Sketch</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+            3-point photography (Overall, Mid-range, Close-up with millimeter scale). Laser lidar spatial coordinate mapping.
+          </p>
+<div class="mt-auto pt-2 font-code-sm text-code-sm text-outline">Priority: Documentation</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high p-space-md rounded transition-all flex flex-col gap-space-xs relative group">
+<div class="flex items-center justify-between">
+<span class="font-code-lg text-code-lg text-primary font-bold">03</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors">science</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Collection &amp; Preservation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+            Sterile non-plastic breathable envelopes for biologicals. Faradic envelopes for mobiles to prevent remote wipe.
+          </p>
+<div class="mt-auto pt-2 font-code-sm text-code-sm text-outline">Priority: Integrity</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high p-space-md rounded transition-all flex flex-col gap-space-xs relative group">
+<div class="flex items-center justify-between">
+<span class="font-code-lg text-code-lg text-primary font-bold">04</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors">lock</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Chain of Custody</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+            Tamper-evident barcode sealing. Chronological, unalterable log tracking every officer who holds the sample.
+          </p>
+<div class="mt-auto pt-2 font-code-sm text-code-sm text-outline">Priority: Legal Weight</div>
+</div>
+<!-- Step 5 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high p-space-md rounded transition-all flex flex-col gap-space-xs relative group">
+<div class="flex items-center justify-between">
+<span class="font-code-lg text-code-lg text-primary font-bold">05</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors">gavel</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Lab Analysis &amp; Testimony</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+            Blind spectroscopic or STR testing. Peer-reviewed lab report generation and neutral fact delivery to jurors.
+          </p>
+<div class="mt-auto pt-2 font-code-sm text-code-sm text-outline">Priority: Admissibility</div>
+</div>
+</div>
+</div>
+<!-- CORE FORENSIC DISCIPLINES GRID (8 Interactive Educational Dossiers) -->
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+<div>
+<span class="font-label-tag text-label-tag text-primary uppercase tracking-widest">MODULE CATALOG</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Core Forensic Disciplines</h2>
+</div>
+<div class="flex items-center gap-2 font-code-sm text-code-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Click any card to expand deep laboratory methodology &amp; TV mythbusters</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md" id="discipline-grid">
+<!-- Card 1: CSI & Locard's Exchange -->
+<div class="discipline-card bg-surface-container-low hover:bg-surface-container rounded-xl overflow-hidden shadow-md transition-all flex flex-col" data-category="physical ballistics">
+<div class="relative h-44 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Forensic crime scene investigator in protective sterile white hazmat suit meticulously placing yellow numeric evidence markers on pavement under nighttime investigative stadium lights, high contrast clinical lighting, cinematic forensic photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN86Mi47XAGVBdGLqwLPyQtSIZq_53w1YBfSKhG8IjfymUtLTzsRqPj1-SUoI0JzRQQOE4H_WUajeGeUIQA5cEmFTB3xHNpEcgn1LyveJiHnKRClKFCBoTdQn4BuXpHEYLbN-KMbfYZIv22hTUq2RAOgksZHgiq5QR7zpbvEL3e__rstzUWABSpQ5d33azn_ykCV029NFtL5_PYZ5vOAJmbVTHopsj2myDH1eUOzQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur font-label-tag text-label-tag text-primary uppercase">
+              PHYSICAL EVIDENCE // CSI-01
+            </div>
+</div>
+<div class="p-space-md flex flex-col flex-1 gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+              Crime Scene Investigation &amp; Locard's Principle
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              "Every contact leaves a trace." Edmond Locard's 1910 golden rule: perpetrators bring something into the crime scene and leave with something from it, whether microfibers, soil, or pollen.
+            </p>
+<div class="mt-auto pt-space-sm flex flex-col gap-2">
+<div class="bg-surface-container-lowest p-2 rounded text-code-sm font-code-sm flex items-center justify-between text-secondary">
+<span>TV Myth: Instant Scan</span>
+<span class="text-error font-bold">✗ False</span>
+</div>
+<button class="w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface text-code-sm font-code-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" onclick="toggleModal('csi-modal')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Deep Dive Dossier</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Fingerprint Science (Dactyloscopy) -->
+<div class="discipline-card bg-surface-container-low hover:bg-surface-container rounded-xl overflow-hidden shadow-md transition-all flex flex-col" data-category="physical">
+<div class="relative h-44 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Macro close-up photograph of a luminescent cyan fluorescent latent fingerprint glowing under ultraviolet forensic light on a dark glass substrate, high scientific precision, ridge details, loops and whorls." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWqCKjiPdA09yjd805iTL4aH47VSPeUXTRgu2lgITIg2c5vvJhFmHF-YxMDzYCd-e-V5G3h2CfG5YUoecZDkWJqcD6hV2vhj4BTlnOGmYWAdjoRIS__cFXp_Jn4_arVgyypd7kkaRkHx86MtuNqQ3Ygb-9-HzD1sDAer5MuI3JtKYhQT54CeNlnjOIwH9JvSZ-Zk1jkYZBBjhj52dlhPtM6dAMIPd0ilsjG3WKZvU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur font-label-tag text-label-tag text-primary uppercase">
+              DACTYLOSCOPY // FP-02
+            </div>
+</div>
+<div class="p-space-md flex flex-col flex-1 gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+              Fingerprint Science: Loops, Whorls &amp; Latents
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Friction ridge skin patterns are permanent throughout life. Latent (invisible) prints are revealed using cyanoacrylate fuming (superglue) and ninhydrin sprays targeting amino acids.
+            </p>
+<div class="mt-auto pt-space-sm flex flex-col gap-2">
+<div class="bg-surface-container-lowest p-2 rounded text-code-sm font-code-sm flex items-center justify-between text-secondary">
+<span>TV Myth: 100% Perfect Match</span>
+<span class="text-error font-bold">✗ False</span>
+</div>
+<button class="w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface text-code-sm font-code-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" onclick="toggleModal('fingerprint-modal')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Deep Dive Dossier</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: DNA Profiling & Biology -->
+<div class="discipline-card bg-surface-container-low hover:bg-surface-container rounded-xl overflow-hidden shadow-md transition-all flex flex-col" data-category="biological">
+<div class="relative h-44 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Digital forensic biology laboratory with automated PCR thermocycler machines and high-resolution electrophoretic DNA bar graph visualization on dual dark-mode monitors with cool cyan indicators." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADY6jQBTQEGh2-VttQ9GHDnQBPoqo9xsjkGnAb4g5aHaSGQEyj1DwWUlNZ1E_VperzmY7TnyhuWVaQiuG1ATULJMiCXdAt1blH3DitgMngXyhW8KJoHZnQwYVP1k3GWuvehdGTcWvMoaXgUKcshL7LPTQjkiQlVuGa60TH9Kv7nuaj7mqb53kHHhiIiFfbfIxuDLe7BgVfAmrD4Merw0gW7zWKWimUQiF6cCd95hA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur font-label-tag text-label-tag text-primary uppercase">
+              BIOMEDICAL // BIO-03
+            </div>
+</div>
+<div class="p-space-md flex flex-col flex-1 gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+              DNA Profiling: STR &amp; Touch Genomics
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Short Tandem Repeat (STR) markers evaluate 20 core loci. Touch DNA can register from just 7 to 8 cells, though contamination risks require rigorous statistical likelihood ratios.
+            </p>
+<div class="mt-auto pt-space-sm flex flex-col gap-2">
+<div class="bg-surface-container-lowest p-2 rounded text-code-sm font-code-sm flex items-center justify-between text-secondary">
+<span>TV Myth: 10-Minute Results</span>
+<span class="text-error font-bold">✗ False</span>
+</div>
+<button class="w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface text-code-sm font-code-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" onclick="toggleModal('dna-modal')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Deep Dive Dossier</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Digital & Cyber Forensics -->
+<div class="discipline-card bg-surface-container-low hover:bg-surface-container rounded-xl overflow-hidden shadow-md transition-all flex flex-col" data-category="digital">
+<div class="relative h-44 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Digital forensic analyst workspace with write-blocking hardware bridges, disassembled flash storage NAND chips, hex data strings glowing in cyan and obsidian terminal backgrounds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIomMGiipXU2lODp0rSR72stXoOQxS-Jy3Mqcpe6vYHUyV-z4SA7lZZPaFXlYJ0h8BsulNTWCHwpooCYVpZupNdp-yyUaWvr3d39sDz1NbnEgACPacgq-lS9uvgGevsNurLnrYHa9SwQ3yf-m8sAz30i4WpFAdpZqs3M4DS0W7SMO08_BwHJ6oqJy6lhAcxlxwXjiqkwIv7VCmyCZ9-VXbLzyyfpNZTlPrQ15QCmw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur font-label-tag text-label-tag text-primary uppercase">
+              CYBER &amp; SILICON // DIG-04
+            </div>
+</div>
+<div class="p-space-md flex flex-col flex-1 gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+              Digital Forensics &amp; Cellular Telemetry
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Hardware write-blockers preserve disk hashes (SHA-256). Analysts recover unallocated disk space, EXIF camera timestamps, and cell-tower handshakes without altering bit streams.
+            </p>
+<div class="mt-auto pt-space-sm flex flex-col gap-2">
+<div class="bg-surface-container-lowest p-2 rounded text-code-sm font-code-sm flex items-center justify-between text-secondary">
+<span>TV Myth: 'Enhance' Pixels</span>
+<span class="text-error font-bold">✗ False</span>
+</div>
+<button class="w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface text-code-sm font-code-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" onclick="toggleModal('digital-modal')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Deep Dive Dossier</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5: Forensic Toxicology -->
+<div class="discipline-card bg-surface-container-low hover:bg-surface-container rounded-xl overflow-hidden shadow-md transition-all flex flex-col" data-category="chemical">
+<div class="relative h-44 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Laboratory gas chromatography mass spectrometer (GC-MS) machine analyzing chemical vials in a high-tech toxicology lab with clear robotic pipettes and glowing scientific spectrum charts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrThUABL4i4cQKzyjUWh07xlsjX6JxCg3pASM6sRLVIY-eWf9i-so2A-SuZ2L0U5YiZZCML8h3zXjz2meaTqDwPB-cALwNObf19cxEKDMMe9g7uldXjp5x-raOQKZfNK9LRAHs7NKA3i7Smq1kq9GcfzfdMW_XaVyAQzzu2UbxShf5iCKsftxHrNz91Q0X8YWL9CcbzramXvHViwjeXw-tzdQvONOjruX2A4l5fgc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur font-label-tag text-label-tag text-primary uppercase">
+              TOXICOLOGY // CHEM-05
+            </div>
+</div>
+<div class="p-space-md flex flex-col flex-1 gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+              Forensic Toxicology: GC-MS Screening
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Gas Chromatography-Mass Spectrometry (GC-MS) separates volatile blood compounds. Measures Blood Alcohol Concentration (BAC), opioid analogs, synthetic poisons, and vitreous humor post-mortem kinetics.
+            </p>
+<div class="mt-auto pt-space-sm flex flex-col gap-2">
+<div class="bg-surface-container-lowest p-2 rounded text-code-sm font-code-sm flex items-center justify-between text-secondary">
+<span>TV Myth: Single Drop Instant ID</span>
+<span class="text-error font-bold">✗ False</span>
+</div>
+<button class="w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface text-code-sm font-code-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" onclick="toggleModal('toxicology-modal')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Deep Dive Dossier</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 6: Forensic Ballistics -->
+<div class="discipline-card bg-surface-container-low hover:bg-surface-container rounded-xl overflow-hidden shadow-md transition-all flex flex-col" data-category="ballistics physical">
+<div class="relative h-44 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Split-screen comparison microscope view showing two fired bullet lands and grooves lining up with micro-striations, dark scientific optics background with measurement grid." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8iunYJoq3v-o4I_P-_w6uPMsYmt5L0T05ho11uhEmmxGsLB8B76Dam0pnq2T_ZGunz65w5j6sfXvtXNZcnn2UuA30GDJm4CfvxKblKqWmN93JBUMmMRjLyQDPHLmJ9vLPeYREg_7O84Gyk-dwhoC8hX45fp648WNz1OPziHpNPc6Jsty2Rznx_UKNgn5v3jS0IUFKZMuqBLrekPfpoEz17Dzzm5SJYCvBtUB_2SI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur font-label-tag text-label-tag text-primary uppercase">
+              BALLISTICS // BAL-06
+            </div>
+</div>
+<div class="p-space-md flex flex-col flex-1 gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+              Ballistics &amp; Trajectory Reconstruction
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Internal, external, and terminal ballistics. Dual comparison microscopes align microscopic toolmarks left by rifling lands, firing pin impressions, and breech faces inside gun barrels.
+            </p>
+<div class="mt-auto pt-space-sm flex flex-col gap-2">
+<div class="bg-surface-container-lowest p-2 rounded text-code-sm font-code-sm flex items-center justify-between text-secondary">
+<span>TV Myth: Gun Identifies Owner</span>
+<span class="text-error font-bold">✗ False</span>
+</div>
+<button class="w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface text-code-sm font-code-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" onclick="toggleModal('ballistics-modal')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Deep Dive Dossier</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 7: Questioned Documents -->
+<div class="discipline-card bg-surface-container-low hover:bg-surface-container rounded-xl overflow-hidden shadow-md transition-all flex flex-col" data-category="physical chemical">
+<div class="relative h-44 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Microscopic ink chromatography analysis of a questioned paper document showing ink differential absorption under infrared video spectral comparator, dark ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsi1NpHpDetCWUIN67XiPXF73bPk0zRd9yCROchEmtJoxwmSPiJws6ZyjTxzKDB8D8CoiggS8b1QmX61OeD4o5iWAlotK6_honVwtHeoVVa_K4h-TkbhOF9lXaAfS1-VB0pgiKicmZJPDvR5e6mBaV8_aU1jc-EDk_a-1ALxgDlsZKJ14AmqeQAHIlI9IlDzt5mjcnTtZWIRVQ122olxGl5fwYa9Z-5bu8gubvM2g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur font-label-tag text-label-tag text-primary uppercase">
+              DOCUMENT EXAM // DOC-07
+            </div>
+</div>
+<div class="p-space-md flex flex-col flex-1 gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+              Questioned Documents &amp; Ink Spectrometry
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Distinguishing counterfeit instruments, watermarks, paper fiber orientation, and indentations using Electrostatic Detection Apparatus (ESDA) without modifying handwriting samples.
+            </p>
+<div class="mt-auto pt-space-sm flex flex-col gap-2">
+<div class="bg-surface-container-lowest p-2 rounded text-code-sm font-code-sm flex items-center justify-between text-secondary">
+<span>TV Myth: 'Personality' In Cursive</span>
+<span class="text-error font-bold">✗ False</span>
+</div>
+<button class="w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface text-code-sm font-code-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" onclick="toggleModal('documents-modal')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Deep Dive Dossier</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 8: Anthropology & Odontology -->
+<div class="discipline-card bg-surface-container-low hover:bg-surface-container rounded-xl overflow-hidden shadow-md transition-all flex flex-col" data-category="biological">
+<div class="relative h-44 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Forensic anthropology anatomical bone reconstruction laboratory with cranial osteological measurement calipers, dental cast comparison, dark blue scientific telemetry monitors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5rdUgULUBzNwzHJBRGNLqe8YJgAkcOzlLrB2_nj-OASKdJuA538Y-Tnp_9nghlQ6_zRALB-rXGFjlvFI46d8Uu1dxhl1lXWyUP6KYDjhXvzZTDK4d4KG5-OxS-FZ9yzB7WbKBWBoFEMPai-lZ-rypiYDBQI-6IPoE3kHgnmg-JwrDekTMjKZRQ4jG8WV-HWNWSHNrnNPsVJdQbi99qwqoCZIk2pOdUdUgsflHwzI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur font-label-tag text-label-tag text-primary uppercase">
+              ANTHROPOLOGY // ANTH-08
+            </div>
+</div>
+<div class="p-space-md flex flex-col flex-1 gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+              Anthropology &amp; Forensic Odontology
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Establishing biological profile (age, ancestry, biological sex, stature) from osteological remnants. Dental records and restoration charting for mass casualty identification.
+            </p>
+<div class="mt-auto pt-space-sm flex flex-col gap-2">
+<div class="bg-surface-container-lowest p-2 rounded text-code-sm font-code-sm flex items-center justify-between text-secondary">
+<span>TV Myth: Instant 3D Hologram Face</span>
+<span class="text-error font-bold">✗ False</span>
+</div>
+<button class="w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface text-code-sm font-code-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" onclick="toggleModal('anthropology-modal')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Deep Dive Dossier</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FORENSICS IN THE COURTROOM (LEGAL STANDARDS & CSI EFFECT INFOGRAPHIC) -->
+<div class="bg-surface-container-low rounded-xl p-space-lg sm:p-space-xl shadow-xl flex flex-col gap-space-lg">
+<div class="max-w-3xl">
+<span class="font-label-tag text-label-tag text-secondary uppercase tracking-widest">JUDICIAL STANDARDS &amp; EVIDENCE LAW</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1">
+          Forensics in the Courtroom: The Threshold of Scientific Proof
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
+          Scientific evidence does not convict or exonerate by itself; judges and jurors do. Understanding how legal benchmarks filter out "junk science" protects innocent lives from flawed laboratory interpretations.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Frye Standard Card -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-code-lg text-code-lg text-primary">FRYE STANDARD (1923)</span>
+<span class="material-symbols-outlined text-outline-variant">balance</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">General Acceptance Test</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Scientific methodology must be sufficiently established to have gained general acceptance in the particular field in which it belongs. Often criticized for being slow to adopt cutting-edge, validated technologies.
+          </p>
+<div class="mt-auto pt-space-xs">
+<div class="p-2 rounded bg-surface-container-lowest font-code-sm text-code-sm text-on-surface-variant flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Metric: Broad Scientific Consensus</span>
+</div>
+</div>
+</div>
+<!-- Daubert Standard Card -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-code-lg text-code-lg text-primary">DAUBERT STANDARD (1993)</span>
+<span class="material-symbols-outlined text-outline-variant">rule</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">The Gatekeeper Doctrine</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Judges serve as active gatekeepers assessing 5 rigorous criteria: testability (falsifiability), peer review/publication, known error rate, standard maintenance, and community acceptance.
+          </p>
+<div class="mt-auto pt-space-xs">
+<div class="p-2 rounded bg-surface-container-lowest font-code-sm text-code-sm text-on-surface-variant flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Federal Rule of Evidence 702</span>
+</div>
+</div>
+</div>
+<!-- The CSI Effect Card -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-code-lg text-code-lg text-error">CRITICAL BIAS</span>
+<span class="material-symbols-outlined text-error">tv_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">The "CSI Effect" In Jurors</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Jurors exposed to forensic drama demand conclusive DNA/chemical test results for even minor property infractions and overestimate reliability while undervaluing circumstantial and eyewitness corroboration.
+          </p>
+<div class="mt-auto pt-space-xs">
+<div class="p-2 rounded bg-surface-container-lowest font-code-sm text-code-sm text-error flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+<span>Requires Judicial Corrective Instruction</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Comparative Infographic Visualization SVG -->
+<div class="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Scientific Rigor vs. Subjective Interpretation Matrix</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">PCAST Report Reliability Assessment</span>
+</div>
+<div class="space-y-3 pt-2">
+<!-- Item 1: Single Source Nuclear DNA -->
+<div>
+<div class="flex justify-between font-code-sm text-code-sm mb-1">
+<span class="text-on-surface">Nuclear DNA (Single Source)</span>
+<span class="text-primary font-bold">Foundationally Valid | Error &lt; 0.001%</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="bg-primary-container h-full rounded-full w-[98%]"></div>
+</div>
+</div>
+<!-- Item 2: Latent Fingerprints -->
+<div>
+<div class="flex justify-between font-code-sm text-code-sm mb-1">
+<span class="text-on-surface">Latent Fingerprint Examination (ACE-V)</span>
+<span class="text-primary font-bold">Valid with Verifiable False Positive Rate (1 in 304)</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full w-[84%]"></div>
+</div>
+</div>
+<!-- Item 3: Digital Hash Extraction -->
+<div>
+<div class="flex justify-between font-code-sm text-code-sm mb-1">
+<span class="text-on-surface">Digital File Hash Verification (SHA-256)</span>
+<span class="text-primary font-bold">Deterministic Mathematical Proof</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="bg-primary-container h-full rounded-full w-[99%]"></div>
+</div>
+</div>
+<!-- Item 4: Microscopic Hair Comparison -->
+<div>
+<div class="flex justify-between font-code-sm text-code-sm mb-1">
+<span class="text-on-surface-variant">Microscopic Hair Comparison (Without Mitochondrial DNA)</span>
+<span class="text-error font-bold">Discredited for Individual Identification</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="bg-error h-full rounded-full w-[24%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE CASE STUDY SIMULATION: "OPERATION MIDNIGHT WIRE" -->
+<div class="bg-surface-container rounded-xl p-space-lg sm:p-space-xl shadow-xl flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-primary font-label-tag text-label-tag uppercase">
+              INTERACTIVE CASE STUDY // SIMULATION #849
+            </span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">CASE NAME: THE WAREHOUSE BREAK-IN</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1">
+            Examine the Evidence: Real-World Multi-Discipline Synthesis
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
+            Test your analytical intuition. A pharmaceutical vault was accessed overnight. Step through the physical textile sample and digital cell tower logs to evaluate the suspect without subjective bias.
+          </p>
+</div>
+<button class="px-space-md py-2 rounded bg-surface-container-high text-on-surface hover:text-primary transition-all font-code-sm text-code-sm flex items-center gap-2 self-start md:self-auto" onclick="resetSimulation()">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+<span>Reset Simulation</span>
+</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Left Panel: Physical Evidence 1 (Polarized Light Microscopy) -->
+<div class="lg:col-span-6 bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">science</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Evidence Item #1: Trace Fiber</span>
+</div>
+<span class="font-code-sm text-code-sm text-primary-fixed-dim bg-surface-container px-2 py-0.5 rounded">FTIR Spectrometry</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            A 2mm synthetic crimson filament recovered from snagged barbed wire above the ventilation shaft.
+          </p>
+<!-- Interactive Fiber Comparison Canvas Area -->
+<div class="bg-surface-container-lowest rounded p-space-sm flex flex-col gap-space-sm">
+<div class="grid grid-cols-2 gap-2 text-center font-code-sm text-code-sm">
+<div class="bg-surface-container-low py-1 text-on-surface">Crime Scene Fiber #A</div>
+<div class="bg-surface-container-low py-1 text-on-surface">Suspect Jacket Fiber #B</div>
+</div>
+<!-- Visual Simulated Spectrograph Chart -->
+<div class="relative h-32 bg-surface-container-high/40 rounded flex items-center justify-center overflow-hidden">
+<svg class="w-full h-full p-2 text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 400 100">
+<!-- Grid hairlines -->
+<path d="M0,25 L400,25 M0,50 L400,50 M0,75 L400,75" stroke="#253040" stroke-width="0.75"></path>
+<!-- Trace Spectrum A -->
+<path d="M10,80 Q50,10 90,60 T170,30 T250,70 T330,20 T390,80" stroke="#00e5ff" stroke-width="2"></path>
+<!-- Trace Spectrum B (Interactive toggle) -->
+<path d="M10,82 Q50,12 90,62 T170,32 T250,72 T330,22 T390,82" id="suspect-spectrum" stroke="#98cbff" stroke-dasharray="4" stroke-width="2"></path>
+</svg>
+<div class="absolute bottom-1 right-2 text-code-sm font-code-sm text-outline">
+                Wavenumber (cm⁻¹) 4000 - 400
+              </div>
+</div>
+<div class="flex items-center justify-between text-code-sm font-code-sm text-on-surface-variant">
+<span>Polyethylene Terephthalate (PET)</span>
+<span class="text-primary font-semibold" id="fiber-match-status">99.4% Spectral Overlap</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs pt-1">
+<button class="flex-1 py-2 rounded bg-surface-container-high text-primary hover:bg-surface-bright font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" onclick="inspectFiber()">
+<span class="material-symbols-outlined text-[16px]">compare</span>
+<span>Align Polarizers</span>
+</button>
+<button class="px-space-sm py-2 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface text-code-sm font-code-sm transition-colors" onclick="showFiberCaution()" title="Scientific limitation note">
+<span class="material-symbols-outlined text-[16px]">info</span>
+</button>
+</div>
+<div class="hidden text-code-sm font-code-sm text-primary-fixed-dim bg-surface-container-lowest p-2 rounded" id="fiber-alert">
+<strong>Scientific Caution:</strong> Fibers are mass-produced (class evidence). A match establishes consistency, NOT definitive unique identification.
+          </div>
+</div>
+<!-- Right Panel: Digital Evidence 2 (Cell Tower Triangulation) -->
+<div class="lg:col-span-6 bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">cell_tower</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Evidence Item #2: CDR Telemetry</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary-fixed-dim bg-surface-container px-2 py-0.5 rounded">Call Detail Record</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Cellular tower sector azimuth registration at 02:44 AM during vault intrusion alarms.
+          </p>
+<!-- Interactive Sector Angle Visualizer -->
+<div class="bg-surface-container-lowest rounded p-space-sm flex flex-col gap-space-sm">
+<div class="h-32 bg-surface-container-high/40 rounded relative flex items-center justify-center overflow-hidden">
+<!-- Sector visual -->
+<svg class="w-full h-full" viewbox="0 0 200 120">
+<circle cx="100" cy="110" fill="none" r="85" stroke="#253040" stroke-width="1"></circle>
+<!-- 120-degree sector pie -->
+<path d="M100,110 L40,40 A85,85 0 0,1 160,40 Z" fill="rgba(0, 162, 253, 0.15)" stroke="#00a2fd" stroke-width="1.5"></path>
+<!-- Tower Marker -->
+<circle cx="100" cy="110" fill="#00e5ff" r="4"></circle>
+<!-- Crime scene pinpoint -->
+<circle class="animate-ping" cx="110" cy="65" fill="#ef4444" id="crime-scene-dot" r="4"></circle>
+<circle cx="110" cy="65" fill="#ef4444" r="3"></circle>
+<text fill="#dde3ee" font-family="JetBrains Mono" font-size="8" x="118" y="68">Warehouse (02:44)</text>
+</svg>
+<div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container text-secondary font-code-sm text-code-sm">
+                Sector B: 120° coverage
+              </div>
+</div>
+<div class="flex items-center justify-between text-code-sm font-code-sm text-on-surface-variant">
+<span>Tower ID: FKN-NE-9104</span>
+<span class="text-secondary font-semibold">Handset Located Within 1.4km Wedge</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs pt-1">
+<button class="flex-1 py-2 rounded bg-surface-container-high text-secondary hover:bg-surface-bright font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5" onclick="inspectCellTower()">
+<span class="material-symbols-outlined text-[16px]">radar</span>
+<span>Re-calculate Timing Advance</span>
+</button>
+<button class="px-space-sm py-2 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface text-code-sm font-code-sm transition-colors" onclick="showCellCaution()" title="Scientific limitation note">
+<span class="material-symbols-outlined text-[16px]">info</span>
+</button>
+</div>
+<div class="hidden text-code-sm font-code-sm text-secondary-fixed-dim bg-surface-container-lowest p-2 rounded" id="cell-alert">
+<strong>Legal Standard:</strong> Tower ping proves handset was in a multi-mile sector, NOT exact room or pinpoint coordinates without GPS logs.
+          </div>
+</div>
+<!-- Synthesis Conclusion Box -->
+<div class="lg:col-span-12 bg-surface-container-lowest p-space-md rounded-lg flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-container flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">The Investigative Verdict</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Both traces demonstrate high circumstantial consistency. Neither alone guarantees guilt. Combined with lawful search warrant findings, they establish probable cause for judicial review.
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<span class="font-code-sm text-code-sm text-primary uppercase font-bold bg-surface-container-high px-3 py-1.5 rounded">
+              Standard: Beyond Reasonable Doubt
+            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- QUICK REFERENCE GLOSSARY STRIP -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">menu_book</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Forensic Lexicon &amp; Reference Library</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Access 480+ peer-reviewed terms, chemical reagent protocols, and legal precedent archives.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs w-full md:w-auto">
+<a class="w-full md:w-auto px-space-md py-2 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-code-sm text-code-sm uppercase tracking-wider text-center transition-colors" data-path="forensic-academy" href="#">
+          Download PDF Guide
+        </a>
+<a class="w-full md:w-auto px-space-md py-2 rounded bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md uppercase tracking-wider font-semibold text-center transition-colors" data-path="crime-statistics-area-dashboard" href="#">
+          Next: Crime Dashboard →
+        </a>
+</div>
+</div>
+</div>
+<!-- MODAL / DOSSIER POPUP (Generic Deep Dive Shell) -->
+<div class="fixed inset-0 z-50 hidden bg-surface-dim/80 backdrop-blur-sm flex items-center justify-center p-space-md" id="dossier-modal">
+<div class="bg-surface-container-low max-w-2xl w-full rounded-xl p-space-lg shadow-2xl flex flex-col gap-space-md max-h-[870px] overflow-y-auto">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]" id="modal-icon">science</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold" id="modal-title">Discipline Title</h3>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-1" onclick="closeModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="space-y-space-sm text-body-md font-body-md text-on-surface-variant" id="modal-body">
+<!-- Injected via JavaScript -->
+</div>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline" id="modal-ref">REF // ISO-17025-FKN</span>
+<button class="px-space-md py-1.5 rounded bg-surface-container-high text-on-surface hover:text-primary font-code-sm text-code-sm uppercase" onclick="closeModal()">
+          Dismiss Dossier
+        </button>
+</div>
+</div>
+</div>
+<!-- Inline Client Interaction Script -->
+<script>
+    const dossiers = {
+      'csi-modal': {
+        title: "Crime Scene Investigation (CSI) Standards",
+        icon: "fence",
+        ref: "ISO/IEC 17020 // CS-01",
+        body: `
+          <p class="leading-relaxed"><strong>Locard's Exchange Principle:</strong> Formulated by Dr. Edmond Locard, this foundational law states that physical contact between an individual and environment leaves cross-transfer trace evidence.</p>
+          <div class="bg-surface-container p-3 rounded space-y-1">
+            <span class="text-primary font-code-sm text-code-sm uppercase font-bold">Standard 3-Point Photography:</span>
+            <p class="text-body-sm font-body-sm text-on-surface">1. Overall panoramic (locates scene in context).<br>2. Mid-range (demonstrates relationship of evidence to surrounding objects).<br>3. Close-up with certified ABFO #2 scale metric (for 1:1 photogrammetry examination).</p>
+          </div>
+          <p class="leading-relaxed"><strong>Hollywood Mythbuster:</strong> Real crime scene technicians do not interrogate suspects, kick down doors, or solve crimes in single shifts. CSI is strictly objective physical and digital sample collection bound by chain of custody.</p>
+        `
+      },
+      'fingerprint-modal': {
+        title: "Dactyloscopy & Latent Print Development",
+        icon: "fingerprint",
+        ref: "SWGFAST STANDARDS // FP-02",
+        body: `
+          <p class="leading-relaxed"><strong>Ridge Classification:</strong> Human friction ridges are classified into three primary macro-patterns: Loops (60-65%), Whorls (30-35%), and Arches (5%). Individual uniqueness is determined by microscopic minutiae: bifurcations, ridge endings, dots, and islands.</p>
+          <div class="bg-surface-container p-3 rounded space-y-1">
+            <span class="text-secondary font-code-sm text-code-sm uppercase font-bold">Chemical Reagent Methods:</span>
+            <p class="text-body-sm font-body-sm text-on-surface"><strong>Cyanoacrylate Fuming:</strong> Superglue vaporizes in controlled humidity chambers to polymerize fatty acid residue into white polycyanoacrylate.<br><strong>Ninhydrin:</strong> Reacts specifically with trace amino acids producing Ruhemann's Purple on porous surfaces like paper and cardboard.</p>
+          </div>
+          <p class="leading-relaxed"><strong>Hollywood Mythbuster:</strong> Fingerprint databases (AFIS/NGI) never return a flashing screen saying "MATCH FOUND 100%". They generate a ranked candidate list that an experienced certified human examiner must rigorously analyze via the ACE-V protocol (Analysis, Comparison, Evaluation, Verification).</p>
+        `
+      },
+      'dna-modal': {
+        title: "DNA Profiling & Touch Genomics",
+        icon: "biotech",
+        ref: "FBI CODIS STANDARDS // BIO-03",
+        body: `
+          <p class="leading-relaxed"><strong>STR Analysis:</strong> Short Tandem Repeats are non-coding regions where 2-6 base pair units repeat. The FBI CODIS system analyzes 20 distinct core STR loci, yielding a random match probability often lower than 1 in hundreds of trillions.</p>
+          <div class="bg-surface-container p-3 rounded space-y-1">
+            <span class="text-primary font-code-sm text-code-sm uppercase font-bold">Nuclear vs. Mitochondrial:</span>
+            <p class="text-body-sm font-body-sm text-on-surface">Nuclear DNA provides individual distinction (from both parents). Mitochondrial DNA (mtDNA) is inherited exclusively maternal-side; it survives decades in degraded teeth, hair shafts without roots, and ancient bone.</p>
+          </div>
+          <p class="leading-relaxed"><strong>Hollywood Mythbuster:</strong> Polymerase Chain Reaction (PCR) amplification and capillary electrophoresis take days or weeks of queueing, quality control, and blank controls to prevent touch contamination. Results are never delivered on an investigator's smartphone inside two hours.</p>
+        `
+      },
+      'digital-modal': {
+        title: "Digital Forensics & Hardware Extraction",
+        icon: "memory",
+        ref: "NIST SP 800-86 // DIG-04",
+        body: `
+          <p class="leading-relaxed"><strong>Write-Blockers & Cryptographic Hashes:</strong> Digital forensics adheres to the principle of never modifying evidence. Hardware write-blockers physically cut write-voltage lines during read extraction. The resulting bit-stream disk image is verified with SHA-256 cryptographic hashes.</p>
+          <div class="bg-surface-container p-3 rounded space-y-1">
+            <span class="text-secondary font-code-sm text-code-sm uppercase font-bold">Cellular Triangulation:</span>
+            <p class="text-body-sm font-body-sm text-on-surface">Call Detail Records (CDRs) record connecting tower face and timing advance (distance), defining geographic sectors, not room-level GPS coordinates unless explicit device location telemetry was stored and lawfully extracted.</p>
+          </div>
+          <p class="leading-relaxed"><strong>Hollywood Mythbuster:</strong> Clicking 'Enhance' cannot generate photorealistic vehicle plates from four blurry pixels. Low-resolution sensor data cannot invent optical information that was never captured at the lens level.</p>
+        `
+      },
+      'toxicology-modal': {
+        title: "Forensic Toxicology & Mass Spectrometry",
+        icon: "science",
+        ref: "SOFT/AAFS GUIDELINES // CHEM-05",
+        body: `
+          <p class="leading-relaxed"><strong>Instrumentation Standard:</strong> Presumptive immunoassays screen biological samples rapidly, but confirmatory testing mandates Gas Chromatography-Mass Spectrometry (GC-MS) or Liquid Chromatography-Tandem Mass Spectrometry (LC-MS/MS). Molecules are ionized and separated by mass-to-charge ratios (m/z).</p>
+          <p class="leading-relaxed"><strong>Hollywood Mythbuster:</strong> Victims do not smell bitter almonds and collapse in 3 seconds from poison without extensive physiological metabolic breakdown. Toxicology reports typically require 4 to 8 weeks for thorough screening across thousands of volatile parent compounds and active metabolites.</p>
+        `
+      },
+      'ballistics-modal': {
+        title: "Forensic Firearms & Striation Profiling",
+        icon: "track_changes",
+        ref: "AFTE STANDARDS // BAL-06",
+        body: `
+          <p class="leading-relaxed"><strong>Rifling Striations:</strong> Barrels have helical lands and grooves that spin bullets. Imperfections in the manufacturing broach tool impart unique microscopic scratches (striations) onto copper jackets. Dual optical comparison microscopes match these striations.</p>
+          <p class="leading-relaxed"><strong>Hollywood Mythbuster:</strong> The National Integrated Ballistic Information Network (NIBIN) compares fired casings and bullets. It does not contain an automated database of all firearms sold connected to current owner names without trace-back paperwork at the federal dealer level.</p>
+        `
+      },
+      'documents-modal': {
+        title: "Questioned Document Examination (QDE)",
+        icon: "history_edu",
+        ref: "SWGDOC REQUISITION // DOC-07",
+        body: `
+          <p class="leading-relaxed"><strong>Analytical Rigor:</strong> QDE evaluates ink formulation via thin-layer chromatography, indented writing via Electrostatic Detection Apparatus (ESDA), and variations in pressure, pen lifts, and baseline slant without destroying historic paper matrices.</p>
+          <p class="leading-relaxed"><strong>Hollywood Mythbuster:</strong> Forensic document examiners do not psychoanalyze handwriting to determine personality traits (which is pseudoscience/graphology). They rigorously compare known standards to questioned samples to assess authenticity and forgery.</p>
+        `
+      },
+      'anthropology-modal': {
+        title: "Anthropology & Forensic Odontology",
+        icon: "skull",
+        ref: "ABFA STANDARDS // ANTH-08",
+        body: `
+          <p class="leading-relaxed"><strong>The Biological Profile:</strong> Pelvic morphology and cranial sutures provide estimation of biological sex and age at death. Long bone osteometry (femur, humerus) allows mathematical stature regression modeling.</p>
+          <p class="leading-relaxed"><strong>Hollywood Mythbuster:</strong> Forensic odontologists match dental restorations, root canals, and tooth anatomy against existing dental records. Bitemark analysis on soft skin tissue has been widely discredited by scientific bodies due to skin distortion and subjective bias.</p>
+        `
+      }
+    };
+
+    function toggleModal(modalKey) {
+      const data = dossiers[modalKey];
+      if (!data) return;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-icon').textContent = data.icon;
+      document.getElementById('modal-ref').textContent = data.ref;
+      document.getElementById('modal-body').innerHTML = data.body;
+      document.getElementById('dossier-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('dossier-modal').classList.add('hidden');
+    }
+
+    function filterCategory(cat, btn) {
+      const pills = document.querySelectorAll('.category-pill');
+      pills.forEach(p => {
+        p.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+        p.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+      btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+      const cards = document.querySelectorAll('.discipline-card');
+      cards.forEach(card => {
+        const categories = card.getAttribute('data-category') || '';
+        if (cat === 'all' || categories.includes(cat)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function triggerSearch() {
+      const query = document.getElementById('academy-search').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.discipline-card');
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        if (!query || text.includes(query)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    document.getElementById('academy-search').addEventListener('input', triggerSearch);
+
+    function inspectFiber() {
+      const spectrum = document.getElementById('suspect-spectrum');
+      spectrum.setAttribute('stroke', '#00e5ff');
+      spectrum.removeAttribute('stroke-dasharray');
+      document.getElementById('fiber-match-status').textContent = "100% Wavelength Coincidence";
+      document.getElementById('fiber-match-status').classList.remove('text-primary');
+      document.getElementById('fiber-match-status').classList.add('text-primary-container');
+    }
+
+    function showFiberCaution() {
+      const el = document.getElementById('fiber-alert');
+      el.classList.toggle('hidden');
+    }
+
+    function inspectCellTower() {
+      const dot = document.getElementById('crime-scene-dot');
+      dot.classList.toggle('animate-ping');
+      alert("Timing Advance calculation: Handset propagation delay = 4.8 microseconds. Corroborates distance between 1,200m and 1,440m from Antenna Tower 9104.");
+    }
+
+    function showCellCaution() {
+      const el = document.getElementById('cell-alert');
+      el.classList.toggle('hidden');
+    }
+
+    function resetSimulation() {
+      const spectrum = document.getElementById('suspect-spectrum');
+      spectrum.setAttribute('stroke', '#98cbff');
+      spectrum.setAttribute('stroke-dasharray', '4');
+      document.getElementById('fiber-match-status').textContent = "99.4% Spectral Overlap";
+      document.getElementById('fiber-match-status').classList.add('text-primary');
+      document.getElementById('fiber-alert').classList.add('hidden');
+      document.getElementById('cell-alert').classList.add('hidden');
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-7xl mx-auto px-space-md py-space-xl"><div class="bg-surface-container-low rounded-lg p-space-md mb-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md"><div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary text-headline-sm flex-shrink-0 mt-0.5">shield</span><div><h4 class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-tight">Official Platform Disclaimer</h4><p class="font-body-sm text-body-sm text-on-surface-variant max-w-4xl mt-1">FKN is an educational and public awareness platform. It does not replace official law enforcement, 911/emergency reporting, or official investigative authorities. In an immediate life-threatening crisis, dial 911 (US/CA) or 112 (EU) immediately.</p></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-code-sm text-code-sm flex items-center gap-1" type="button"><span class="material-symbols-outlined text-[16px]">contrast</span><span>High Contrast</span></button><button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-code-sm text-code-sm flex items-center gap-1" type="button"><span class="material-symbols-outlined text-[16px]">text_increase</span><span>Text Size</span></button></div></div><div class="grid grid-cols-1 md:grid-cols-4 gap-space-lg mb-space-xl"><div class="space-y-space-sm"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary font-bold">FKN</span><span class="font-code-sm text-code-sm text-on-surface-variant">v4.2.1-SEC</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Public Safety Analytics, Forensic Telemetry, and Crisis Prevention Infrastructure.</p><div class="flex items-center gap-space-xs font-code-sm text-code-sm text-on-surface-variant"><span class="flex h-2 w-2 rounded-full bg-primary-container"></span><span>Network Node: Verified Online</span></div></div><div><h5 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Core Network</h5><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Forensic Case Library</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">National Crime Statistics</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Ballistic &amp; Bio Evidence Standards</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Chain of Custody Protocol</li></ul></div><div><h5 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Emergency Contacts</h5><ul class="space-y-space-xs font-code-sm text-code-sm"><li class="flex items-center justify-between text-on-surface-variant"><span class="text-error font-bold">Emergency Dispatch</span><span class="text-on-surface">911 / 112</span></li><li class="flex items-center justify-between text-on-surface-variant"><span>Crisis Text Line</span><span class="text-on-surface">Text HOME to 741741</span></li><li class="flex items-center justify-between text-on-surface-variant"><span>Cyber Fraud Hotline</span><span class="text-on-surface">1-877-382-4357</span></li><li class="flex items-center justify-between text-on-surface-variant"><span>Poison Control Hub</span><span class="text-on-surface">1-800-222-1222</span></li></ul></div><div><h5 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Verified Data Partners</h5><div class="space-y-space-xs font-code-sm text-code-sm text-on-surface-variant"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-primary">verified</span><span>FBI Uniform Crime Reporting</span></div><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-primary">verified</span><span>INTERPOL Red Notice Grid</span></div><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-primary">verified</span><span>NIST Digital Forensics Lib</span></div><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-primary">verified</span><span>Civic Safety Consortium</span></div></div></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-code-sm text-code-sm"><div>© 2025 Forensic Knowledge Network. Strict Scientific &amp; Public Safety License.</div><div class="flex gap-space-md"><span>Privacy Protocol</span><span>Evidence Disclosure</span><span>Chain of Trust</span></div></div></div></footer></body></html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'on-primary-fixed-variant': '#004f58', 'on-primary-fixed': '#001f24', 'tertiary': '#ffe7e5', 'tertiary-fixed': '#ffdad7', 'tertiary-fixed-dim': '#ffb3ad', 'background': '#0e141c', 'on-background': '#dde3ee', 'primary-container': '#00e5ff', 'primary': '#c3f5ff', 'on-surface-variant': '#bac9cc', 'surface': '#0e141c', 'inverse-on-surface': '#2b3139', 'secondary-fixed-dim': '#98cbff', 'surface-container-high': '#242a33', 'on-primary': '#00363d', 'surface-container-highest': '#2f353e', 'on-primary-container': '#00626e', 'on-error-container': '#ffdad6', 'surface-dim': '#0e141c', 'outline-variant': '#3b494c', 'on-secondary-container': '#003558', 'surface-tint': '#00daf3', 'surface-variant': '#2f353e', 'primary-fixed-dim': '#00daf3', 'inverse-primary': '#006875', 'on-secondary-fixed': '#001d33', 'surface-container': '#1a2028', 'error': '#ffb4ab', 'on-error': '#690005', 'on-tertiary-container': '#b1121f', 'secondary': '#98cbff', 'on-tertiary': '#68000a', 'error-container': '#93000a', 'primary-fixed': '#9cf0ff', 'surface-bright': '#343a42', 'secondary-container': '#00a2fd', 'on-surface': '#dde3ee', 'on-tertiary-fixed': '#410004', 'tertiary-container': '#ffc1bc', 'secondary-fixed': '#cfe5ff', 'surface-container-low': '#161c24', 'on-tertiary-fixed-variant': '#930013', 'inverse-surface': '#dde3ee', 'on-secondary-fixed-variant': '#004a77', 'outline': '#849396', 'surface-container-lowest': '#090f16', 'on-secondary': '#003354' }, 'borderRadius': { 'DEFAULT': '0.125rem', 'lg': '0.25rem', 'xl': '0.5rem', 'full': '0.75rem' }, 'spacing': { 'space-xs': '0.25rem', 'space-lg': '1.5rem', 'gutter': '1.5rem', 'margin-mobile': '1rem', 'gutter-mobile': '0.75rem', 'space-xl': '2.5rem', 'space-md': '1rem', 'margin': '2rem', 'space-sm': '0.5rem' }, 'fontFamily': { 'headline-lg-mobile': ['Space Grotesk'], 'headline-lg': ['Space Grotesk'], 'code-lg': ['JetBrains Mono'], 'label-md': ['Inter'], 'label-tag': ['JetBrains Mono'], 'headline-xl-mobile': ['Space Grotesk'], 'headline-sm': ['Space Grotesk'], 'code-sm': ['JetBrains Mono'], 'body-md': ['Inter'], 'headline-xl': ['Space Grotesk'], 'body-lg': ['Inter'], 'body-sm': ['Inter'], 'headline-md': ['Space Grotesk'] }, 'fontSize': { 'headline-lg-mobile': ['24px', { 'lineHeight': '32px', 'letterSpacing': '-0.01em', 'fontWeight': '600' }], 'headline-lg': ['32px', { 'lineHeight': '40px', 'letterSpacing': '-0.01em', 'fontWeight': '600' }], 'code-lg': ['14px', { 'lineHeight': '20px', 'letterSpacing': '0.02em', 'fontWeight': '500' }], 'label-md': ['12px', { 'lineHeight': '16px', 'letterSpacing': '0.04em', 'fontWeight': '600' }], 'label-tag': ['10px', { 'lineHeight': '14px', 'letterSpacing': '0.08em', 'fontWeight': '600' }], 'headline-xl-mobile': ['32px', { 'lineHeight': '40px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'headline-sm': ['18px', { 'lineHeight': '24px', 'fontWeight': '600' }], 'code-sm': ['11px', { 'lineHeight': '16px', 'letterSpacing': '0.05em', 'fontWeight': '500' }], 'body-md': ['14px', { 'lineHeight': '22px', 'fontWeight': '400' }], 'headline-xl': ['48px', { 'lineHeight': '56px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'body-lg': ['16px', { 'lineHeight': '26px', 'fontWeight': '400' }], 'body-sm': ['12px', { 'lineHeight': '18px', 'fontWeight': '400' }], 'headline-md': ['22px', { 'lineHeight': '28px', 'fontWeight': '600' }] } } } };</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="w-full bg-error-container text-on-error-container px-space-md py-space-xs flex items-center justify-between text-code-sm font-code-sm tracking-wide"><div class="max-w-7xl mx-auto w-full px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="flex h-2 w-2 rounded-full bg-error animate-ping"></span><span class="uppercase font-label-tag text-label-tag tracking-wider bg-on-error text-error px-1.5 py-0.5 rounded">VERIFIED ADVISORY</span><span class="text-on-error-container font-medium truncate">National Cyber Fraud Alert on AI Voice Spoofing | Stay vigilant</span></div><button aria-label="Dismiss alert" class="text-on-error-container hover:text-error transition-colors flex items-center" type="button"><span class="material-symbols-outlined text-[16px]">close</span></button></div></div><div class="h-20 max-w-7xl mx-auto px-space-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-shrink-0"><img alt="FKN Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXHJAIVz1B5s0UwH0MlXI5edifyruYMYlpKebO6Dfp591JYDtp1xtTEefb0zwYp9OfNfQuiPN5CGQlV6iwwzXnLfJA__G9yplQ0hBphVTIyDgB3TuINDEMXUX4UNJhxtCWMi4myVy9Y3KPlyzI6dR_xTCKCqW_1qADDIiDhzqaIlHTtseAmAd9ZONwlsK8rcNW_aI_D_ecd4JOFqRV_6mZ-yk0xqJcsN7jigCR0jA"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight uppercase leading-none">FKN</span><span class="font-code-sm text-code-sm text-on-surface-variant tracking-wider leading-tight hidden sm:inline">Forensic Knowledge Network</span><span class="font-label-tag text-label-tag text-primary-fixed-dim uppercase tracking-widest hidden md:inline">Knowledge. Awareness. Safety.</span></div></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-primary font-semibold rounded"><a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-space-sm py-1.5 rounded transition-all font-body-sm text-body-sm" data-path="home-hub" href="#">Home Hub</a><a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-space-sm py-1.5 rounded transition-all font-body-sm text-body-sm" data-path="forensic-academy" href="#">Forensic Academy</a><a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-space-sm py-1.5 rounded transition-all font-body-sm text-body-sm" data-path="crime-statistics-area-dashboard" href="#">Crime Statistics &amp; Dashboard</a><a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-space-sm py-1.5 rounded transition-all font-body-sm text-body-sm" data-path="emergency-helplines" href="#">Emergency Helplines</a><a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-space-sm py-1.5 rounded transition-all font-body-sm text-body-sm" data-path="news-wire-safety-advisories" href="#">News Wire &amp; Advisories</a></nav><div class="flex items-center gap-space-sm flex-shrink-0"><button class="hidden sm:flex items-center gap-1.5 px-space-sm py-1.5 rounded bg-surface-container-high text-on-surface hover:text-primary transition-colors font-code-sm text-code-sm" type="button"><span class="material-symbols-outlined text-[16px]">my_location</span><span>Search Area</span></button><a class="flex items-center gap-1 px-space-sm py-1.5 rounded bg-error-container text-on-error-container hover:bg-on-error hover:text-error transition-all font-label-md text-label-md uppercase tracking-wider shadow-[0_0_12px_rgba(239,68,68,0.25)]" data-path="emergency-helplines" href="#"><span class="material-symbols-outlined text-[16px]">emergency</span><span class="font-bold">911 / 112 Alert</span></a><div class="hidden lg:flex items-center gap-space-xs px-2 py-1 rounded bg-surface-container text-secondary text-label-tag font-label-tag uppercase tracking-widest"><span class="material-symbols-outlined text-[14px]">verified_user</span><span>Portal Officer</span></div><div class="relative flex items-center pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_0_0_1px_rgba(0,229,255,0.3)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDyFzAhXtHzuprkJlpf2ZakJRdxwpApiWU2tVJdzjDqVhstw9GcN6JQFl6T9pLZyxIEDJ4QUSvBvLrYtUCAjvZN6xDwHsH6CCjJz0SQqddHl7ZaajUFYZfYtxDWsYJ5_wKA4bD2GDWJiOdpOHFtPgNXrQ2PUBxgtaIRd3hInjd1dGNDCQoZ4RBvlXlGNkPrxWlDifEkPvrMbeNi4idz5WgTfVwki7rwYGE1f0xZ9g"/></div></div></div></header><main class="w-full pt-28 bg-surface"><div class="flex flex-col w-full">
+<div class="w-full max-w-7xl mx-auto px-space-md py-space-lg flex flex-col gap-space-lg">
+<!-- Section 1: News Wire Header & Location Selector -->
+<div class="flex flex-col gap-space-md">
+<!-- Top Telemetry Row -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-space-md py-space-sm rounded-lg shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary-container"></span>
+</span>
+<span class="font-code-sm text-code-sm text-primary tracking-wider uppercase font-semibold">REAL-TIME VERIFIED FEED // NOC 24/7 SYNC</span>
+<span class="text-on-surface-variant font-code-sm text-code-sm hidden md:inline">| SHA-256 LEDGER VALIDATED</span>
+</div>
+<div class="flex items-center gap-space-md font-code-sm text-code-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> Updated 42s ago</span>
+<span class="hidden sm:inline bg-surface-container px-2 py-0.5 rounded text-on-surface font-label-tag text-label-tag">NODE: METRO-PACIFIC-04</span>
+</div>
+</div>
+<!-- Main Headline & Global Controls -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-headline-sm">satellite_alt</span>
+<span class="font-label-tag text-label-tag text-primary-fixed-dim uppercase tracking-widest">Public Safety Intelligence Network</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Verified News Wire &amp; Safety Advisories</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-3xl">Direct telemetry, vetted forensic announcements, cyber syndication, and official police bulletins strictly verified through institutional cryptographic logs.</p>
+</div>
+<!-- Geographic Jurisdiction Filter -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-xs bg-surface-container-low p-1.5 rounded-lg shadow-sm self-start lg:self-end">
+<div class="flex items-center gap-2 px-space-sm py-1.5 text-on-surface-variant font-code-sm text-code-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">share_location</span>
+<span class="text-on-surface font-semibold">Jurisdiction:</span>
+</div>
+<select class="bg-surface-container text-on-surface font-code-sm text-code-sm px-space-sm py-2 rounded focus:outline-none focus:ring-1 focus:ring-primary-container cursor-pointer" id="jurisdictionSelect">
+<option selected="">Metropolitan District 04 (Central Core)</option>
+<option>Precinct 01 - Northern Waterfront</option>
+<option>Precinct 07 - Tech Corridor &amp; Highlands</option>
+<option>County-wide Joint Taskforce</option>
+<option>State Criminal Justice Network</option>
+<option>National Emergency Telemetry</option>
+</select>
+<button class="px-3 py-2 bg-surface-container hover:bg-surface-container-high text-primary rounded transition-colors flex items-center justify-center" title="Refresh local feed" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+</div>
+</div>
+<!-- Category Filter Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" id="filterTabs">
+<button class="filter-tab px-space-md py-2 rounded bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider font-bold transition-all shadow-sm" data-category="all">
+          All Advisories (38)
+        </button>
+<button class="filter-tab px-space-md py-2 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md uppercase tracking-wider transition-all" data-category="urgent">
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-error"></span> Urgent Alerts (3)</span>
+</button>
+<button class="filter-tab px-space-md py-2 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md uppercase tracking-wider transition-all" data-category="cyber">
+          Cybercrime &amp; Fraud (14)
+        </button>
+<button class="filter-tab px-space-md py-2 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md uppercase tracking-wider transition-all" data-category="police">
+          Police Bulletins (11)
+        </button>
+<button class="filter-tab px-space-md py-2 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md uppercase tracking-wider transition-all" data-category="forensic">
+          Forensic Science (6)
+        </button>
+<button class="filter-tab px-space-md py-2 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md uppercase tracking-wider transition-all" data-category="community">
+          Community Safety (4)
+        </button>
+</div>
+</div>
+<!-- Section 2: Critical Threat Alert Banner (Bespoke Incident Card) -->
+<div class="relative bg-surface-container-low rounded-xl overflow-hidden shadow-lg" style="box-shadow: inset 0 0 16px rgba(239, 68, 68, 0.12), 0 4px 20px rgba(0,0,0,0.5);">
+<div class="bg-error-container text-on-error-container px-space-md py-2 flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-error font-bold">warning</span>
+<span class="font-label-tag text-label-tag uppercase tracking-widest font-bold bg-on-error text-error px-1.5 py-0.5 rounded">REGIONAL THREAT ADVISORY LEVEL 4</span>
+<span class="font-code-sm text-code-sm text-on-error-container font-semibold">INCIDENT REF: #ADV-2025-0994-CYB</span>
+</div>
+<div class="font-code-sm text-code-sm text-on-error-container flex items-center gap-2">
+<span>SOURCE: INTER-AGENCY FINANCIAL CRIMES TASKFORCE</span>
+<span class="bg-surface-container-lowest/40 px-2 py-0.5 rounded font-label-tag text-label-tag">AUTHENTICATED</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col xl:flex-row gap-space-lg">
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 text-error font-code-sm text-code-sm uppercase tracking-wider mb-1 font-semibold">
+<span class="material-symbols-outlined text-[16px]">record_voice_over</span>
+              Active Multi-Vector Attack Observed In District 04
+            </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-sm leading-tight">
+              Coordinated Deepfake Audio &amp; Real-Time Banking Impersonation Schemes Detected
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+              Adversaries are leveraging low-latency generative voice replication synthesized from public executive video briefings. Posing as internal compliance directors or bank vice-presidents, callers demand instantaneous multi-stage domestic wire approvals, bypassing traditional multi-factor voice confirmation.
+            </p>
+</div>
+<!-- Affected Entities & Metadata Pill Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm pt-space-sm bg-surface-container p-space-md rounded-lg">
+<div>
+<span class="block font-label-tag text-label-tag text-on-surface-variant uppercase">Targeted Sectors</span>
+<span class="font-code-sm text-code-sm text-secondary font-semibold">Commercial Credit, Escrow, Municipal Payroll</span>
+</div>
+<div>
+<span class="block font-label-tag text-label-tag text-on-surface-variant uppercase">Reported Losses (48h)</span>
+<span class="font-code-sm text-code-sm text-error font-bold">$1.84M Across 6 Filings</span>
+</div>
+<div>
+<span class="block font-label-tag text-label-tag text-on-surface-variant uppercase">Origin Vector</span>
+<span class="font-code-sm text-code-sm text-primary font-semibold">SIP Spoofed Trunk Lines (VoIP)</span>
+</div>
+</div>
+</div>
+<!-- 3 Defensive Steps Callout Panel -->
+<div class="w-full xl:w-96 flex flex-col justify-between bg-surface-container p-space-md rounded-lg shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-primary uppercase font-bold tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">verified_user</span> Immediate Defense Protocol
+              </span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">SOP // CY-409</span>
+</div>
+<ol class="space-y-space-sm font-body-sm text-body-sm">
+<li class="flex items-start gap-2.5">
+<span class="flex-shrink-0 w-5 h-5 rounded bg-surface-container-high text-primary font-code-sm text-code-sm flex items-center justify-center font-bold">1</span>
+<div><span class="text-on-surface font-semibold">Out-of-Band Callbacks:</span> Immediately hang up and re-dial known internal extensions via corporate PBX, never trusting caller ID.</div>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="flex-shrink-0 w-5 h-5 rounded bg-surface-container-high text-primary font-code-sm text-code-sm flex items-center justify-center font-bold">2</span>
+<div><span class="text-on-surface font-semibold">Duress Challenge Phrase:</span> Enforce predetermined non-digital passphrase for any wire transaction exceeding $25,000.</div>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="flex-shrink-0 w-5 h-5 rounded bg-surface-container-high text-primary font-code-sm text-code-sm flex items-center justify-center font-bold">3</span>
+<div><span class="text-on-surface font-semibold">Immediate IC3 + FinCEN Filing:</span> Freeze outbound routing via Kill Chain Protocol within 24 hours of unauthorized initiation.</div>
+</li>
+</ol>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between gap-2">
+<button class="w-full px-space-sm py-2 rounded bg-error text-on-error font-label-md text-label-md font-bold uppercase tracking-wider hover:bg-error-container hover:text-on-error-container transition-colors flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">campaign</span> File Emergency Incident Report
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: News & Advisories Feed (Asymmetric Card Grid & Bento Layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Column: Primary Feed Stream (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">dynamic_feed</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Active Dispatches &amp; Investigative Bulletins</h3>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">DISPLAYING 5 OF 38 VERIFIED ENTRIES</span>
+</div>
+<!-- Feed Item 1: Acid Etching VIN Cloned Vehicles -->
+<article class="bg-surface-container-low rounded-xl p-space-md hover:bg-surface-container transition-all flex flex-col sm:flex-row gap-space-md shadow-sm group">
+<div class="sm:w-48 sm:h-auto h-48 rounded-lg overflow-hidden flex-shrink-0 relative bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High tech forensic vehicle examination bay with forensic technician in dark blue uniform applying acid chemical restoration compound to an automobile chassis VIN plate, illuminated under crisp cyan ultraviolet laboratory lights, dark atmospheric background with chrome automotive textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmEBgMxWwAwf75mUK8JwdwVrBz3SE_edHDRcKpuH8m3hVtdjgNp5_pigYdXcB0VRJiGPcrSFflXySQ7gzWatOVQbveZ_8XPCaQgsIZ9J-I46GbcdREjlIDA-cwPNM7nASK7ZOIwZnrF8ALbtrcdBQq87YIRF3nQz-D4RoKQOhw8CCmT5Sn0ZKuhGRRN2BQcGMXtWbUG5c2tCEnzUlj4pfgYvG91x2I2ogodbZotUw"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-primary font-label-tag text-label-tag uppercase backdrop-blur-sm">METALLURGY</span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex flex-wrap items-center justify-between gap-1 mb-1 font-code-sm text-code-sm">
+<span class="text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_police</span> Precinct 04 Technical Bureau
+                </span>
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">history</span> 14 mins ago
+                </span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug group-hover:text-primary transition-colors">
+                Precinct 04 Recovers 14 Cloned VIN Luxury Vehicles via Metallurgical Acid Etching
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">
+                Specialized auto-theft investigators revealed a sophisticated ring stamping counterfeit VIN plates over stolen high-value SUVs. Forensic acid restoration revealed obliterated original factory stamping underneath primer coats.
+              </p>
+</div>
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-tag text-label-tag text-secondary uppercase font-medium">CASE REF // 894-FKN</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-tag text-label-tag text-on-surface-variant uppercase">EVIDENCE LOG #V-771</span>
+</div>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md uppercase font-semibold" href="#">
+<span>View Full Telemetry</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Feed Item 2: Fake Utility SMS Phishing -->
+<article class="bg-surface-container-low rounded-xl p-space-md hover:bg-surface-container transition-all flex flex-col sm:flex-row gap-space-md shadow-sm group">
+<div class="sm:w-48 sm:h-auto h-48 rounded-lg overflow-hidden flex-shrink-0 relative bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Macro perspective of a dark tactical cybersecurity smartphone screen displaying a suspicious urgent text message alert warning of immediate electrical disconnection, overlaid with digital forensic cyan code indicators and amber fraud warning geometry on obsidian background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB16WL5gEgYFhLpIH7CYVRcylUJwVF2d-YkY21IVyyyllnG7gx-Y82OcEhgIRvHRtBqGiRv_vWXb_F2E5zMsBdUcEo_0TjSCtKyMDNQ0W9KF6N8hlyS-TpbP9X_64OGHHLj70mc4Frl0pbi2ouEG9dU6re6V2nsFzWibCoJBNUD0cYr3LrlBpzD66qn5xDfa-jp8SDaFpx5Cw6ATNcgLWnEpaHcSTwZVftDMELgax0"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-error font-label-tag text-label-tag uppercase backdrop-blur-sm">FRAUD ADVISORY</span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex flex-wrap items-center justify-between gap-1 mb-1 font-code-sm text-code-sm">
+<span class="text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">shield</span> State Cybersecurity &amp; Infrastructure Agency
+                </span>
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">history</span> 1 hr ago
+                </span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug group-hover:text-primary transition-colors">
+                Consumer Cyber Watch: Fake Utility Bill SMS Phishing Campaign Infiltrates King County
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">
+                Automated SMS blasts allege immediate electric service termination within 45 minutes unless paid via unverified digital payment portals. State servers intercepted 82 linked scam domains registered within the past 72 hours.
+              </p>
+</div>
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-tag text-label-tag text-error uppercase font-medium">DOMAIN BLACKLIST PUBLISHED</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-tag text-label-tag text-on-surface-variant uppercase">IOC HASHES: 14</span>
+</div>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md uppercase font-semibold" href="#">
+<span>Domain Blocklist &amp; IoCs</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Feed Item 3: 1998 Cold Case Solved -->
+<article class="bg-surface-container-low rounded-xl p-space-md hover:bg-surface-container transition-all flex flex-col sm:flex-row gap-space-md shadow-sm group">
+<div class="sm:w-48 sm:h-auto h-48 rounded-lg overflow-hidden flex-shrink-0 relative bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Dark high-contrast forensic genetics laboratory setting with robotic DNA sequencer glowing in deep electric cyan, double helix visualization graphs, high resolution pipettes and scientific sample trays on clean obsidian laboratory benches" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKASNnX1nSkTn3IEvmVk_baLOIU028WUH7zpeGkjYMd3DVjn9LmZh8yNEnXzXeuPS31cK5m8Y6vIkm9e_sVhHJm7Ftw4qRFDYfLlBwl8RxFI1m3KzmNpndN_w_gjTClGkJKC584qxxnRINaPAI2o3r3Rwc8JmRzCVoPjVUYXGfCAL55Mqx67lJ2nCy4pmiIUFZhkYY1Emftq_aTw-9TAfFpykMhVDI6098oktzUJ4"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-primary-container font-label-tag text-label-tag uppercase backdrop-blur-sm">DNA FORENSICS</span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex flex-wrap items-center justify-between gap-1 mb-1 font-code-sm text-code-sm">
+<span class="text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">biotech</span> Forensic Science Institute
+                </span>
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">history</span> 3 hrs ago
+                </span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug group-hover:text-primary transition-colors">
+                Forensic Milestone: 1998 Cold Case Solved Using Genetic Genealogy and Next-Gen Sequencing
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">
+                Degraded biological evidence preserved from an unsolved homicide 27 years ago yielded viable Single Nucleotide Polymorphism (SNP) profiles via whole-genome amplification, identifying a deceased suspect through public familial tree triangulation.
+              </p>
+</div>
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-tag text-label-tag text-primary-fixed-dim uppercase font-medium">CASE CLOSED // #98-CR-1102</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-tag text-label-tag text-on-surface-variant uppercase">PEER REVIEWED PROTOCOL</span>
+</div>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md uppercase font-semibold" href="#">
+<span>Read Forensic Breakdown</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Feed Item 4: Seasonal Nighttime Lighting & Smart Parcel Lockers -->
+<article class="bg-surface-container-low rounded-xl p-space-md hover:bg-surface-container transition-all flex flex-col sm:flex-row gap-space-md shadow-sm group">
+<div class="sm:w-48 sm:h-auto h-48 rounded-lg overflow-hidden flex-shrink-0 relative bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Architectural crime prevention through environmental design showing illuminated urban residential building courtyard at dusk with balanced warm LED floodlights, smart keyless parcel drop lockers and security camera arrays under a cool navy blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXddNMALodqhe-qQ7Z6LxXh2uaDAd2QQ0mkMvPNLa47bltW00Oxvql5UkSFGjz3eOQym1fU4erTumbVl1vY3ivHNOGdGa7PdH-ADt6gD14FOTm2RKh3L9hdqHkzOx_x8RJoxnyDG7PPInblC-glZEp9zEooROxDm7OC4XRwjbv0u9SngFwrSYmk4hHAg5Csy4kVlnLvXnyJVKxP9asEliBpy-7m0E2JPWhyo4Gvsk"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-secondary font-label-tag text-label-tag uppercase backdrop-blur-sm">CRIME PREVENTION</span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex flex-wrap items-center justify-between gap-1 mb-1 font-code-sm text-code-sm">
+<span class="text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">cottage</span> Community Crime Prevention Council
+                </span>
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">history</span> 5 hrs ago
+                </span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug group-hover:text-primary transition-colors">
+                Seasonal Public Safety Bulletin: Nighttime Lighting &amp; Smart Parcel Locker Protocols
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">
+                CPTED (Crime Prevention Through Environmental Design) advisory released for residential building syndicates following winter daylight reductions. Recommendations detail optimal lumen distribution to negate blind corners and secure contactless dropboxes.
+              </p>
+</div>
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-tag text-label-tag text-on-surface-variant uppercase">GUIDELINES PDF (3.2 MB)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-tag text-label-tag text-primary-fixed-dim uppercase">COMMUNITY SOP</span>
+</div>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md uppercase font-semibold" href="#">
+<span>Download Checklist</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Feed Item 5: Public Assistance Request (Silver Alert / Vulnerable Adult) -->
+<article class="bg-surface-container rounded-xl p-space-md hover:bg-surface-container-high transition-all flex flex-col sm:flex-row gap-space-md shadow-md group">
+<div class="sm:w-48 sm:h-auto h-48 rounded-lg overflow-hidden flex-shrink-0 relative bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Official law enforcement public assistance composite photograph of an elderly silver-haired gentleman wearing a beige windbreaker, clear verified portrait angle with calibrated measurement grid in background and police missing person watermark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlW-c1B1xEtQhP0LIVcq-Qmq_mWHA6vhvx8tTPhmEPomrKal3BLOG6q3BZBHad9QiuUD8KxcK4Wn7Z1_IQrRzBy0bBjveg0uOugtn23DZfnwl4RF2av0QvLr0j1tV17sJhwXlMd74BUv85eY9vJTyQaDCtWIPo4OfXRfzsU4u076u9AZv9P5fGjZz671FlqXhc46EHgXNH36b-Q69uLVoVkZhsa0yl-eh5qfbTvdw"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-on-error text-error font-label-tag text-label-tag uppercase font-bold">ACTIVE SILVER ALERT</span>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex flex-wrap items-center justify-between gap-1 mb-1 font-code-sm text-code-sm">
+<span class="text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">emergency_share</span> Metropolitan Police Bureau // Missing Persons Unit
+                </span>
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">history</span> 6 hrs ago
+                </span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug group-hover:text-primary transition-colors">
+                Public Assistance Request: Silver Alert / Vulnerable Adult Location Assistance
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                Authorities seek citizen assistance locating 76-year-old Arthur Henderson, last observed near North 42nd St transit terminal driving a gray 2018 Subaru Forester (State Lic: #7KLP92). Suffers from mild cognitive disorientation; may require medical medication.
+              </p>
+</div>
+<div class="mt-space-md pt-space-xs flex flex-wrap items-center justify-between gap-3 bg-surface-container-low p-space-sm rounded">
+<div class="flex items-center gap-2 font-code-sm text-code-sm">
+<span class="text-on-surface-variant font-medium">OFFICIAL POLICE REF:</span>
+<span class="text-primary font-bold">#2024-8841</span>
+</div>
+<div class="flex items-center gap-2">
+<a class="px-space-sm py-1 rounded bg-error text-on-error font-label-tag text-label-tag uppercase font-bold flex items-center gap-1 hover:bg-error-container hover:text-on-error-container transition-colors" href="tel:5550199">
+<span class="material-symbols-outlined text-[14px]">call</span> Non-Emergency Dispatch: (555) 019-8841
+                </a>
+</div>
+</div>
+</div>
+</article>
+<!-- Pagination / Stream Extension -->
+<div class="flex items-center justify-between pt-space-sm font-code-sm text-code-sm text-on-surface-variant">
+<button class="px-space-md py-2 rounded bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors" type="button">Previous Batch</button>
+<span>Page 1 of 8</span>
+<button class="px-space-md py-2 rounded bg-surface-container-low hover:bg-surface-container text-primary transition-colors" type="button">Load Next Advisories</button>
+</div>
+</div>
+<!-- Right Column: Verification Protocol & Quick Telemetry (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Verification Protocol Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm">
+<div class="flex items-center gap-2 mb-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">verified</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Institutional Verification Protocol</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            To prevent panic propagation and uncorroborated social hysteria, the FKN News Wire enforces a zero-tolerance policy against unverified third-party rumors.
+          </p>
+<div class="space-y-space-sm">
+<div class="p-space-sm bg-surface-container rounded-lg">
+<div class="flex items-center gap-2 text-primary font-code-sm text-code-sm font-semibold mb-0.5">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 1. Cryptographic Source Handshake
+              </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Direct API ingress linked with state CAD dispatch logs, NCIC feeds, and sworn PIO press signatures.</p>
+</div>
+<div class="p-space-sm bg-surface-container rounded-lg">
+<div class="flex items-center gap-2 text-primary font-code-sm text-code-sm font-semibold mb-0.5">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 2. Dual-Analyst Attestation
+              </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prior to regional dissemination, bulletins receive independent verification from accredited public safety liaisons.</p>
+</div>
+<div class="p-space-sm bg-surface-container rounded-lg">
+<div class="flex items-center gap-2 text-primary font-code-sm text-code-sm font-semibold mb-0.5">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 3. Traceable Origin Permalinks
+              </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Every advisory links directly to the legal source filing, police case ledger, or NIST cyber vulnerability index.</p>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
+<span>Audit Standard: NIST SP 800-61</span>
+<span class="text-primary font-bold">100% AUDITED</span>
+</div>
+</div>
+<!-- Wire Telemetry Metrics & Sparkline Widget -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-semibold">Wire Activity (24H Pulse)</span>
+<span class="font-code-sm text-code-sm text-primary">District 04</span>
+</div>
+<div class="flex items-baseline justify-between mb-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">142</span>
+<span class="text-primary font-code-sm text-code-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -12% vs. 7d Avg
+            </span>
+</div>
+<!-- Inline SVG Activity Sparkline -->
+<div class="w-full h-16 mb-space-sm">
+<svg class="w-full h-full text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 300 60">
+<path d="M0 45 L30 40 L60 48 L90 32 L120 38 L150 20 L180 25 L210 15 L240 30 L270 12 L300 22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M0 45 L30 40 L60 48 L90 32 L120 38 L150 20 L180 25 L210 15 L240 30 L270 12 L300 22 L300 60 L0 60 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+<div class="grid grid-cols-2 gap-2 font-code-sm text-code-sm">
+<div class="p-2 bg-surface-container rounded">
+<span class="text-on-surface-variant block text-[10px] uppercase">Incident Clearance</span>
+<span class="text-on-surface font-bold">94.2%</span>
+</div>
+<div class="p-2 bg-surface-container rounded">
+<span class="text-on-surface-variant block text-[10px] uppercase">False Alarm Flagged</span>
+<span class="text-on-surface font-bold">0.00%</span>
+</div>
+</div>
+</div>
+<!-- Hotlines Fast Dial Bar -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm">
+<span class="font-label-md text-label-md text-error uppercase font-bold tracking-wider block mb-space-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">quick_reference</span> High Priority Helplines
+          </span>
+<div class="space-y-2 font-code-sm text-code-sm">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+<span class="text-on-surface">Cyber Extortion Hotline</span>
+<a class="text-primary font-bold hover:underline" href="tel:18002378">1-800-CYBER-88</a>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+<span class="text-on-surface">Elder Fraud Intercept</span>
+<a class="text-primary font-bold hover:underline" href="tel:8333728">833-FRAUD-11</a>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+<span class="text-on-surface">Anonymous Tip Matrix</span>
+<a class="text-secondary font-bold hover:underline" href="#">Submit PGP Tip</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Subscription & Neighborhood Broadcast Terminal -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-lg relative overflow-hidden">
+<!-- Background Ambient Grid Glow -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-primary-container/5 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="max-w-2xl">
+<div class="flex items-center gap-2 text-primary font-label-tag text-label-tag uppercase tracking-widest font-semibold mb-1">
+<span class="material-symbols-outlined text-[16px]">notifications_active</span> Automated Wire Dispatch
+          </div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Subscribe to Verified Neighborhood Alerts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Receive zero-latency encrypted bulletins via SMS push notification, institutional RSS feeds, or encrypted email syndication. Tailor coverage radius to your residential perimeter or company campus.
+          </p>
+</div>
+<form class="flex flex-col sm:flex-row items-stretch gap-space-xs w-full lg:w-auto" id="subscribeForm">
+<div class="relative flex-1 sm:w-64">
+<input class="w-full bg-surface-container text-on-surface font-body-sm text-body-sm px-space-md py-3 rounded focus:outline-none focus:ring-1 focus:ring-primary-container placeholder:text-outline" placeholder="Mobile # or Work Email" required="" type="text"/>
+</div>
+<select class="bg-surface-container text-on-surface font-code-sm text-code-sm px-space-sm py-3 rounded focus:outline-none focus:ring-1 focus:ring-primary-container">
+<option>1-Mile Radius (Strict)</option>
+<option selected="">District-Wide (5 Miles)</option>
+<option>Regional Cyber &amp; Major Crimes Only</option>
+</select>
+<button class="px-space-lg py-3 rounded bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider font-bold hover:bg-primary hover:shadow-[0_0_16px_rgba(0,229,255,0.4)] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap" type="submit">
+<span class="material-symbols-outlined text-[18px]">cell_tower</span>
+<span>Activate Alert Feed</span>
+</button>
+</form>
+</div>
+<!-- Trust Credentials Footer Line inside Subscription Panel -->
+<div class="mt-space-md pt-space-sm flex flex-wrap items-center justify-between gap-space-sm font-code-sm text-code-sm text-on-surface-variant border-t border-outline-variant/30">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">lock</span> 256-bit TLS Protected</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">rss_feed</span> Raw JSON &amp; RSS Feeds Ready</span>
+</div>
+<span class="text-on-surface-variant">Zero Marketing Telemetry. Strictly Operational Dispatches.</span>
+</div>
+</div>
+</div>
+<script>
+    // Tab switching micro-interaction
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => {
+          t.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+          t.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        tab.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        tab.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+      });
+    });
+
+    // Alert subscription form feedback
+    const subForm = document.getElementById('subscribeForm');
+    if (subForm) {
+      subForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const submitBtn = subForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Subscribing...';
+        setTimeout(() => {
+          submitBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span> Subscription Active';
+          submitBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+          submitBtn.classList.add('bg-primary', 'text-on-primary');
+          setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+            submitBtn.classList.remove('bg-primary', 'text-on-primary');
+          }, 3000);
+        }, 900);
+      });
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-7xl mx-auto px-space-md py-space-xl"><div class="bg-surface-container-low rounded-lg p-space-md mb-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md"><div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary text-headline-sm flex-shrink-0 mt-0.5">shield</span><div><h4 class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-tight">Official Platform Disclaimer</h4><p class="font-body-sm text-body-sm text-on-surface-variant max-w-4xl mt-1">FKN is an educational and public awareness platform. It does not replace official law enforcement, 911/emergency reporting, or official investigative authorities. In an immediate life-threatening crisis, dial 911 (US/CA) or 112 (EU) immediately.</p></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-code-sm text-code-sm flex items-center gap-1" type="button"><span class="material-symbols-outlined text-[16px]">contrast</span><span>High Contrast</span></button><button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-code-sm text-code-sm flex items-center gap-1" type="button"><span class="material-symbols-outlined text-[16px]">text_increase</span><span>Text Size</span></button></div></div><div class="grid grid-cols-1 md:grid-cols-4 gap-space-lg mb-space-xl"><div class="space-y-space-sm"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary font-bold">FKN</span><span class="font-code-sm text-code-sm text-on-surface-variant">v4.2.1-SEC</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Public Safety Analytics, Forensic Telemetry, and Crisis Prevention Infrastructure.</p><div class="flex items-center gap-space-xs font-code-sm text-code-sm text-on-surface-variant"><span class="flex h-2 w-2 rounded-full bg-primary-container"></span><span>Network Node: Verified Online</span></div></div><div><h5 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Core Network</h5><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Forensic Case Library</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">National Crime Statistics</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Ballistic &amp; Bio Evidence Standards</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Chain of Custody Protocol</li></ul></div><div><h5 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Emergency Contacts</h5><ul class="space-y-space-xs font-code-sm text-code-sm"><li class="flex items-center justify-between text-on-surface-variant"><span class="text-error font-bold">Emergency Dispatch</span><span class="text-on-surface">911 / 112</span></li><li class="flex items-center justify-between text-on-surface-variant"><span>Crisis Text Line</span><span class="text-on-surface">Text HOME to 741741</span></li><li class="flex items-center justify-between text-on-surface-variant"><span>Cyber Fraud Hotline</span><span class="text-on-surface">1-877-382-4357</span></li><li class="flex items-center justify-between text-on-surface-variant"><span>Poison Control Hub</span><span class="text-on-surface">1-800-222-1222</span></li></ul></div><div><h5 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Verified Data Partners</h5><div class="space-y-space-xs font-code-sm text-code-sm text-on-surface-variant"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-primary">verified</span><span>FBI Uniform Crime Reporting</span></div><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-primary">verified</span><span>INTERPOL Red Notice Grid</span></div><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-primary">verified</span><span>NIST Digital Forensics Lib</span></div><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-primary">verified</span><span>Civic Safety Consortium</span></div></div></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-code-sm text-code-sm"><div>© 2025 Forensic Knowledge Network. Strict Scientific &amp; Public Safety License.</div><div class="flex gap-space-md"><span>Privacy Protocol</span><span>Evidence Disclosure</span><span>Chain of Trust</span></div></div></div></footer></body></html>
