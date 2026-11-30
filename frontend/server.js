@@ -2,8 +2,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = process.env.PORT || 3000;
-const BACKEND_PORT = process.env.BACKEND_PORT || 5001;
+const PORT = process.env.PORT || 3030;
+const BACKEND_PORT = process.env.BACKEND_PORT || 5055;
 const BASE_DIR = path.join(__dirname, 'stitch_forensic_knowledge_network_portal');
 
 const ROUTES = {
@@ -147,7 +147,7 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`[FRONTEND] Server running on http://localhost:${PORT}`);
   console.log(`[FRONTEND] Proxying /api/* requests to backend on port ${BACKEND_PORT}`);
 });

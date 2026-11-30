@@ -11,10 +11,10 @@ fn/
 ├── backend/                               # REST API service & endpoints
 │   ├── package.json                       # Backend scripts & config
 │   ├── README.md                          # Backend notes
-│   └── server.js                          # Node.js API server (Port 5001)
+│   └── server.js                          # Node.js API server (Port 5055)
 ├── frontend/                              # Web application & UI components
 │   ├── package.json                       # Frontend scripts & config
-│   ├── server.js                          # Web server & backend proxy (Port 3000)
+│   ├── server.js                          # Web server & backend proxy (Port 3030)
 │   └── stitch_forensic_knowledge_network_portal/
 │       ├── crime_statistics_area_dashboard_fkn/    # Crime statistics dashboard
 │       ├── emergency_helpline_directory_fkn/       # Emergency contacts directory
@@ -43,18 +43,18 @@ To launch both services simultaneously:
 npm start
 ```
 
-- **Frontend Application:** [http://localhost:3000](http://localhost:3000)
-- **Backend API Server:** [http://localhost:5001](http://localhost:5001)
+- **Frontend Application:** [http://localhost:3030](http://localhost:3030)
+- **Backend API Server:** [http://localhost:5055](http://localhost:5055)
 
 ### Running Services Independently
 
 You can also run either service separately:
 
 ```bash
-# Run only the Backend API (Port 5001)
+# Run only the Backend API (Port 5055)
 npm run backend
 
-# Run only the Frontend Server (Port 3000)
+# Run only the Frontend Server (Port 3030)
 npm run frontend
 ```
 

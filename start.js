@@ -7,7 +7,7 @@ console.log('========================================================\n');
 
 const backend = spawn('node', [path.join(__dirname, 'backend', 'server.js')], {
   stdio: ['inherit', 'pipe', 'pipe'],
-  env: { ...process.env, PORT: 5001 }
+  env: { ...process.env, PORT: 5055 }
 });
 
 backend.stdout.on('data', (data) => {
@@ -20,7 +20,7 @@ backend.stderr.on('data', (data) => {
 
 const frontend = spawn('node', [path.join(__dirname, 'frontend', 'server.js')], {
   stdio: ['inherit', 'pipe', 'pipe'],
-  env: { ...process.env, PORT: 3000, BACKEND_PORT: 5001 }
+  env: { ...process.env, PORT: 3030, BACKEND_PORT: 5055 }
 });
 
 frontend.stdout.on('data', (data) => {

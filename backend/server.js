@@ -1,6 +1,6 @@
 const http = require('http');
 
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5055;
 
 // Mock database for Forensic Knowledge Network
 const db = {
@@ -151,6 +151,6 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`[BACKEND] Server running on http://localhost:${PORT}`);
 });
