@@ -8,23 +8,34 @@ A fullstack public safety, forensic telemetry, and crisis prevention portal. The
 
 ```
 fn/
-├── backend/                               # REST API service & endpoints
-│   ├── package.json                       # Backend scripts & config
-│   ├── README.md                          # Backend notes
+├── backend/                               # REST API service & persistent ledger
+│   ├── src/
+│   │   ├── data/seed.js                   # Empirical regions, helplines, advisories, academy quiz
+│   │   ├── routes/api.js                  # REST endpoints, exports & downloads
+│   │   ├── utils/http.js                  # HTTP JSON, download & security helpers
+│   │   └── db.js                          # Persistent JSON store manager
+│   ├── tests/api.test.js                  # Backend integration tests
+│   ├── package.json
+│   ├── README.md
 │   └── server.js                          # Node.js API server (Port 5055)
-├── frontend/                              # Web application & UI components
-│   ├── package.json                       # Frontend scripts & config
-│   ├── server.js                          # Web server & backend proxy (Port 3030)
-│   └── stitch_forensic_knowledge_network_portal/
-│       ├── crime_statistics_area_dashboard_fkn/    # Crime statistics dashboard
-│       ├── emergency_helpline_directory_fkn/       # Emergency contacts directory
-│       ├── fkn_home_hub_public_safety_portal/      # Main Home Hub portal
-│       ├── forensic_knowledge_academy_fkn/         # Forensic academy modules
-│       ├── forensic_knowledge_network/             # Design specs & design system
-│       └── news_wire_safety_advisories_fkn/        # Real-time advisories & news
-├── .gitignore                             # Git ignore rules
-├── package.json                           # Root scripts to run services
-├── README.md                              # Project documentation
+├── frontend/                              # Web server, proxy & interactive client
+│   ├── public/
+│   │   ├── css/fkn-enhancements.css       # Accessibility, toast, modal & overlay styles
+│   │   └── js/fkn-client.js               # Unified controllers for all 5 portal pages
+│   ├── stitch_forensic_knowledge_network_portal/
+│   │   ├── crime_statistics_area_dashboard_fkn/
+│   │   ├── emergency_helpline_directory_fkn/
+│   │   ├── fkn_home_hub_public_safety_portal/
+│   │   ├── forensic_knowledge_academy_fkn/
+│   │   ├── forensic_knowledge_network/DESIGN.md
+│   │   └── news_wire_safety_advisories_fkn/
+│   ├── tests/server.test.js               # Frontend routing & security tests
+│   ├── package.json
+│   ├── README.md
+│   └── server.js                          # Web server & /api proxy (Port 3030)
+├── .gitignore
+├── package.json                           # Root scripts (start, test, backend, frontend)
+├── README.md
 └── start.js                               # Concurrent runner for frontend & backend
 ```
 
@@ -33,12 +44,9 @@ fn/
 ## 🚀 Quick Start
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v18+ recommended)
-- npm (v9+)
+- [Node.js](https://nodejs.org/) (v18+ recommended, zero external npm dependencies required)
 
 ### Running Frontend and Backend Together
-To launch both services simultaneously:
-
 ```bash
 npm start
 ```
@@ -46,11 +54,11 @@ npm start
 - **Frontend Application:** [http://localhost:3030](http://localhost:3030)
 - **Backend API Server:** [http://localhost:5055](http://localhost:5055)
 
-### Running Services Independently
-
-You can also run either service separately:
-
+### Running Tests & Individual Services
 ```bash
+# Run full backend + frontend automated test suite
+npm test
+
 # Run only the Backend API (Port 5055)
 npm run backend
 
@@ -62,39 +70,33 @@ npm run frontend
 
 ## 🌐 Portal Pages & Routes
 
-The frontend web server handles clean routing and proxies all `/api/*` requests to the backend:
-
-| Page / Feature | URL Route | Description |
+| Page / Feature | URL Route | Key Interactive Capabilities |
 | :--- | :--- | :--- |
-| **Home Hub** | `/` or `/home` | Central dashboard with telemetry, search, and core feeds |
-| **Forensic Academy** | `/forensic-academy` | Interactive modules (Fingerprint Ridge Analysis, Digital Forensics, Chain of Custody) |
-| **Crime Statistics** | `/crime-statistics-area-dashboard` | Area-wise incident metrics, crime telemetry, and clearance rates |
-| **Emergency Helplines** | `/emergency-helplines` | Verified emergency contact directory (911/112, Cyber Fraud, Crisis lines) |
-| **News Wire & Advisories** | `/news-wire-safety-advisories` | Real-time threat advisories, alerts, and law enforcement bulletins |
+| **Home Hub** | `/` or `/home` | Live area telemetry lookup, quick search pills, advisory modal, courtroom science spotlights |
+| **Forensic Academy** | `/forensic-academy` | 8 interactive lab dossiers, fiber/cell-tower simulation, graded certification quiz |
+| **Crime Statistics** | `/crime-statistics-area-dashboard` | 5 metro jurisdictions, 4 temporal scopes, Day/Night heat cluster toggle, Precinct Border overlay, GIS modal, CSV & GeoJSON export |
+| **Emergency Helplines** | `/emergency-helplines` | Live category/keyword filter, anonymous tip reporting, SOP Field Kit download, `ESC` x2 Quick Exit |
+| **News Wire & Advisories** | `/news-wire-safety-advisories` | Category & jurisdiction filters, pagination, IoC telemetry modals, Incident Report intake, PGP tips, Alert subscription |
 
 ---
 
 ## 📡 Backend API Endpoints
 
-The backend provides RESTful JSON endpoints with built-in CORS support:
-
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/api/health` | Network node telemetry, system health, and timestamp |
-| `GET` | `/api/stats` | Regional crime statistics and clearance rate records |
-| `GET` | `/api/helplines` | Emergency contacts, hotlines, and crisis support numbers |
-| `GET` | `/api/advisories` | Verified public safety advisories and threat bulletins |
-| `GET` | `/api/academy` | Educational courses, syllabus, and forensic case studies |
-| `GET` | `/api/search?q=<query>` | Search crime statistics and records by region or category |
-| `POST` | `/api/subscribe` | Subscribe email to verified advisory alerts |
-
----
-
-## 🎨 Technology Stack
-
-- **Frontend:** HTML5, Tailwind CSS, Material Symbols, Space Grotesk & Inter typography, responsive web layout.
-- **Backend:** Node.js HTTP REST API service with automated CORS handling and zero external dependencies.
-- **Orchestration:** Built-in concurrent process runner (`start.js`) for seamless development.
+| `GET` | `/api/health` | Node telemetry, uptime, and ledger counters |
+| `GET` | `/api/stats?area=...&scope=...` | Regional crime statistics across 4 temporal scopes |
+| `GET` | `/api/export/stats?format=csv\|geojson` | Downloadable CSV or GeoJSON crime telemetry |
+| `GET` | `/api/helplines?category=...&q=...` | Filtered emergency helpline directory |
+| `GET` | `/api/advisories?category=...&jurisdiction=...&page=1` | Paginated & filtered verified safety advisories |
+| `GET` | `/api/academy` | Forensic academy modules & quiz questions |
+| `POST` | `/api/academy/quiz` | Grades quiz answers and returns detailed explanations |
+| `GET` | `/api/search?q=...` | Cross-portal search across regions, advisories, helplines & academy |
+| `GET \| POST` | `/api/reports` | Log & inspect encrypted incident reports |
+| `GET \| POST` | `/api/tips` | Submit & track anonymous PGP tips |
+| `GET \| POST` | `/api/subscribe` | Subscribe to verified neighborhood safety alerts |
+| `GET` | `/api/downloads/sop-kit` | Download Offline Evidence Preservation SOP Field Kit |
+| `GET` | `/api/downloads/cpted-checklist` | Download CPTED Community Safety Checklist |
 
 ---
 

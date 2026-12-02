@@ -1,13 +1,14 @@
 {
   "name": "forensic-knowledge-network",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Forensic Knowledge Network (FKN) Portal - Fullstack Architecture",
   "main": "start.js",
   "scripts": {
     "start": "node start.js",
     "dev": "node start.js",
     "backend": "node backend/server.js",
-    "frontend": "node frontend/server.js"
+    "frontend": "node frontend/server.js",
+    "test": "node --test backend/tests/*.test.js frontend/tests/*.test.js"
   },
   "keywords": [
     "forensics",

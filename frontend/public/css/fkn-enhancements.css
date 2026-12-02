@@ -1,0 +1,112 @@
+/* Forensic Knowledge Network (FKN) - UI Enhancements & Accessibility */
+
+html.fkn-large-text {
+  font-size: 18px;
+}
+
+body.fkn-high-contrast {
+  background-color: #020508 !important;
+  color: #ffffff !important;
+}
+
+body.fkn-high-contrast [class*="bg-surface-container"] {
+  background-color: #0b111a !important;
+  border: 1px solid #38bdf8 !important;
+}
+
+body.fkn-high-contrast .text-on-surface-variant {
+  color: #e2e8f0 !important;
+}
+
+/* Toast Notification Stack */
+#fkn-toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 24rem;
+  pointer-events: none;
+}
+
+.fkn-toast {
+  pointer-events: auto;
+  background: #161c24;
+  color: #dde3ee;
+  border-left: 3px solid #00e5ff;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  animation: fknSlideIn 0.2s ease-out;
+}
+
+.fkn-toast--error {
+  border-left-color: #ffb4ab;
+}
+
+.fkn-toast--success {
+  border-left-color: #00e5ff;
+}
+
+@keyframes fknSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Precinct Borders SVG Overlay for Cadastral Map */
+.fkn-precinct-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.28) 1px, transparent 1px);
+  background-size: 48px 48px;
+  border: 2px dashed rgba(0, 229, 255, 0.75);
+  box-shadow: inset 0 0 28px rgba(0, 229, 255, 0.2);
+}
+
+.fkn-precinct-overlay::after {
+  content: 'SECTOR BOUNDARY OVERLAY // ACTIVE';
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgba(9, 15, 22, 0.88);
+  color: #00e5ff;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+/* Smooth Modal Overlay */
+.fkn-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(9, 15, 22, 0.84);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.fkn-modal-backdrop.hidden {
+  display: none !important;
+}
