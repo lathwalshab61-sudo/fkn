@@ -1,11 +1,12 @@
 const db = require('../db');
 const { sendJSON, sendDownload, parseJSONBody } = require('../utils/http');
 
-function handleStatsExport(res, parsedUrl) {
+async function handleStatsExport(res, parsedUrl) {
   const format = (parsedUrl.searchParams.get('format') || 'csv').toLowerCase();
   const areaQuery = parsedUrl.searchParams.get('area') || '';
   const scope = parsedUrl.searchParams.get('scope') || 'Last 30 Days';
-  const region = db.findRegion(areaQuery) || db.seed.regions[0];
+  const regions = await db.getRegions();
+  const region = (await db.findRegion(areaQuery)) || regions[0];
   const scopeData = region.scopes[scope] || region.scopes['Last 30 Days'];
 
   if (format === 'geojson') {
@@ -147,6 +148,7 @@ async function routeApiRequest(req, res, parsedUrl) {
     sendJSON(res, 200, {
       message: 'Forensic Knowledge Network (FKN) API Server',
       version: '2.0.0',
+      database: db.getDatabaseStatus(),
       endpoints: [
         'GET /api/health',
         'GET /api/stats?area=...&scope=...',
@@ -167,17 +169,13 @@ async function routeApiRequest(req, res, parsedUrl) {
   }
 
   if (pathname === '/api/health' && req.method === 'GET') {
-    const state = db.readState();
+    const metrics = await db.getStatsCounters();
     sendJSON(res, 200, {
       ...db.seed.telemetry,
       timestamp: new Date().toISOString(),
       uptimeSeconds: Math.floor(process.uptime()),
-      metrics: {
-        reportsLogged: state.reports.length,
-        anonymousTipsReceived: state.tips.length,
-        activeAlertSubscriptions: state.subscriptions.length,
-        academyQuizzesCompleted: state.quizSubmissions
-      }
+      database: db.getDatabaseStatus(),
+      metrics
     });
     return;
   }
@@ -185,7 +183,8 @@ async function routeApiRequest(req, res, parsedUrl) {
   if (pathname === '/api/stats' && req.method === 'GET') {
     const areaParam = parsedUrl.searchParams.get('area') || '';
     const scopeParam = parsedUrl.searchParams.get('scope') || 'Last 30 Days';
-    const matched = db.findRegion(areaParam) || db.seed.regions[0];
+    const allRegions = await db.getRegions();
+    const matched = (await db.findRegion(areaParam)) || allRegions[0];
     const activeScope = matched.scopes[scopeParam] ? scopeParam : 'Last 30 Days';
     const scopeMetrics = matched.scopes[activeScope];
 
@@ -214,7 +213,7 @@ async function routeApiRequest(req, res, parsedUrl) {
         categories: matched.categories,
         density: matched.density
       },
-      availableRegions: db.seed.regions.map((r) => ({
+      availableRegions: allRegions.map((r) => ({
         id: r.id,
         area: r.area,
         gross30d: r.scopes['Last 30 Days'].gross,
@@ -227,15 +226,16 @@ async function routeApiRequest(req, res, parsedUrl) {
   }
 
   if (pathname === '/api/export/stats' && req.method === 'GET') {
-    handleStatsExport(res, parsedUrl);
+    await handleStatsExport(res, parsedUrl);
     return;
   }
 
   if (pathname === '/api/helplines' && req.method === 'GET') {
     const category = (parsedUrl.searchParams.get('category') || 'all').toLowerCase();
     const q = (parsedUrl.searchParams.get('q') || '').trim().toLowerCase();
+    const helplines = await db.getHelplines();
 
-    const filtered = db.seed.helplines.filter((item) => {
+    const filtered = helplines.filter((item) => {
       const catOk = category === 'all' || item.category === category;
       const qOk =
         !q ||
@@ -261,7 +261,8 @@ async function routeApiRequest(req, res, parsedUrl) {
     const page = Math.max(1, parseInt(parsedUrl.searchParams.get('page') || '1', 10) || 1);
     const limit = Math.min(25, Math.max(1, parseInt(parsedUrl.searchParams.get('limit') || '10', 10) || 10));
 
-    const filtered = db.seed.advisories.filter((item) => {
+    const advisories = await db.getAdvisories();
+    const filtered = advisories.filter((item) => {
       const catOk =
         category === 'all' ||
         item.category === category ||
@@ -298,11 +299,12 @@ async function routeApiRequest(req, res, parsedUrl) {
   }
 
   if (pathname === '/api/academy' && req.method === 'GET') {
+    const academy = await db.getAcademy();
     sendJSON(res, 200, {
       success: true,
-      count: db.seed.academy.disciplines.length,
-      data: db.seed.academy.disciplines,
-      quiz: db.seed.academy.quiz.map((q) => ({
+      count: academy.disciplines.length,
+      data: academy.disciplines,
+      quiz: academy.quiz.map((q) => ({
         id: q.id,
         question: q.question,
         options: q.options
@@ -315,7 +317,8 @@ async function routeApiRequest(req, res, parsedUrl) {
     try {
       const payload = await parseJSONBody(req);
       const answers = payload.answers || {};
-      const results = db.seed.academy.quiz.map((q) => {
+      const academy = await db.getAcademy();
+      const results = academy.quiz.map((q) => {
         const selected = typeof answers[q.id] === 'number' ? answers[q.id] : parseInt(answers[q.id], 10);
         const correct = selected === q.answerIndex;
         return {
@@ -329,7 +332,7 @@ async function routeApiRequest(req, res, parsedUrl) {
 
       const score = results.filter((r) => r.correct).length;
       const total = results.length;
-      const submissionsCount = db.recordQuizSubmission();
+      const submissionsCount = await db.recordQuizSubmission();
 
       sendJSON(res, 200, {
         success: true,
@@ -348,14 +351,20 @@ async function routeApiRequest(req, res, parsedUrl) {
 
   if (pathname === '/api/search' && req.method === 'GET') {
     const q = (parsedUrl.searchParams.get('q') || '').trim().toLowerCase();
+    const [allRegions, allAdvisories, allHelplines, academy] = await Promise.all([
+      db.getRegions(),
+      db.getAdvisories(),
+      db.getHelplines(),
+      db.getAcademy()
+    ]);
 
-    const regions = db.seed.regions
+    const regions = allRegions
       .filter(
         (r) =>
           !q ||
           r.area.toLowerCase().includes(q) ||
           r.precinct.toLowerCase().includes(q) ||
-          r.aliases.some((a) => a.includes(q))
+          (Array.isArray(r.aliases) && r.aliases.some((a) => a.includes(q)))
       )
       .map((r) => ({
         type: 'jurisdiction',
@@ -365,7 +374,7 @@ async function routeApiRequest(req, res, parsedUrl) {
         route: `/crime-statistics-area-dashboard?area=${encodeURIComponent(r.id)}`
       }));
 
-    const advisories = db.seed.advisories
+    const advisories = allAdvisories
       .filter((a) => !q || a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q))
       .map((a) => ({
         type: 'advisory',
@@ -375,7 +384,7 @@ async function routeApiRequest(req, res, parsedUrl) {
         route: '/news-wire-safety-advisories'
       }));
 
-    const helplines = db.seed.helplines
+    const helplines = allHelplines
       .filter((h) => !q || h.name.toLowerCase().includes(q) || h.description.toLowerCase().includes(q))
       .map((h) => ({
         type: 'helpline',
@@ -385,7 +394,7 @@ async function routeApiRequest(req, res, parsedUrl) {
         route: '/emergency-helplines'
       }));
 
-    const academy = db.seed.academy.disciplines
+    const academyMatches = academy.disciplines
       .filter((d) => !q || d.title.toLowerCase().includes(q) || d.category.toLowerCase().includes(q))
       .map((d) => ({
         type: 'academy',
@@ -395,7 +404,7 @@ async function routeApiRequest(req, res, parsedUrl) {
         route: '/forensic-academy'
       }));
 
-    const results = [...regions, ...advisories, ...helplines, ...academy];
+    const results = [...regions, ...advisories, ...helplines, ...academyMatches];
     sendJSON(res, 200, {
       success: true,
       query: q,
@@ -407,8 +416,8 @@ async function routeApiRequest(req, res, parsedUrl) {
 
   if (pathname === '/api/reports') {
     if (req.method === 'GET') {
-      const state = db.readState();
-      sendJSON(res, 200, { success: true, count: state.reports.length, data: state.reports });
+      const reports = await db.getReports();
+      sendJSON(res, 200, { success: true, count: reports.length, data: reports });
       return;
     }
     if (req.method === 'POST') {
@@ -421,7 +430,7 @@ async function routeApiRequest(req, res, parsedUrl) {
           });
           return;
         }
-        const created = db.addReport(payload);
+        const created = await db.addReport(payload);
         sendJSON(res, 201, {
           success: true,
           message: 'Incident report logged into encrypted FKN intake queue.',
@@ -436,8 +445,8 @@ async function routeApiRequest(req, res, parsedUrl) {
 
   if (pathname === '/api/tips') {
     if (req.method === 'GET') {
-      const state = db.readState();
-      sendJSON(res, 200, { success: true, count: state.tips.length, data: state.tips });
+      const tips = await db.getTips();
+      sendJSON(res, 200, { success: true, count: tips.length, data: tips });
       return;
     }
     if (req.method === 'POST') {
@@ -450,7 +459,7 @@ async function routeApiRequest(req, res, parsedUrl) {
           });
           return;
         }
-        const created = db.addTip(payload);
+        const created = await db.addTip(payload);
         sendJSON(res, 201, {
           success: true,
           message: 'Anonymous tip encrypted and transmitted to liaison bureau.',
@@ -465,8 +474,8 @@ async function routeApiRequest(req, res, parsedUrl) {
 
   if (pathname === '/api/subscribe') {
     if (req.method === 'GET') {
-      const state = db.readState();
-      sendJSON(res, 200, { success: true, count: state.subscriptions.length });
+      const count = await db.getSubscriptionsCount();
+      sendJSON(res, 200, { success: true, count });
       return;
     }
     if (req.method === 'POST') {
@@ -480,7 +489,7 @@ async function routeApiRequest(req, res, parsedUrl) {
           });
           return;
         }
-        const created = db.addSubscription(payload);
+        const created = await db.addSubscription(payload);
         sendJSON(res, 201, {
           success: true,
           message: 'Subscribed to verified neighborhood safety advisories.',

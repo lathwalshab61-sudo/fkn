@@ -1,4 +1,5 @@
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
@@ -64,18 +65,58 @@ function enhanceHtml(html, title) {
   return out;
 }
 
-function proxyToBackend(req, res) {
-  const headers = { ...req.headers, host: `127.0.0.1:${BACKEND_PORT}` };
-  const options = {
+function getBackendTarget() {
+  const configured = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '').trim();
+  if (configured) {
+    const parsed = new URL(configured);
+    return {
+      protocol: parsed.protocol,
+      hostname: parsed.hostname,
+      port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+      basePath: parsed.pathname === '/' ? '' : parsed.pathname.replace(/\/+$/, ''),
+      isRemote: true
+    };
+  }
+  return {
+    protocol: 'http:',
     hostname: '127.0.0.1',
     port: BACKEND_PORT,
-    path: req.url,
+    basePath: '',
+    isRemote: false
+  };
+}
+
+function proxyToBackend(req, res) {
+  const target = getBackendTarget();
+
+  if (process.env.VERCEL && !target.isRemote) {
+    res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(
+      JSON.stringify({
+        success: false,
+        error: 'BACKEND_URL environment variable is not configured on Vercel.',
+        hint: 'Add BACKEND_URL (your Render backend URL) in Vercel Project Settings -> Environment Variables.'
+      })
+    );
+    return;
+  }
+
+  const transport = target.protocol === 'https:' ? https : http;
+  const hostHeader = target.port === 443 || target.port === 80 ? target.hostname : `${target.hostname}:${target.port}`;
+  const headers = { ...req.headers, host: hostHeader };
+  delete headers['content-length'];
+
+  const options = {
+    protocol: target.protocol,
+    hostname: target.hostname,
+    port: target.port,
+    path: `${target.basePath}${req.url}`,
     method: req.method,
     headers,
-    timeout: 10000
+    timeout: 12000
   };
 
-  const proxyReq = http.request(options, (proxyRes) => {
+  const proxyReq = transport.request(options, (proxyRes) => {
     res.writeHead(proxyRes.statusCode || 502, proxyRes.headers);
     proxyRes.pipe(res);
   });
@@ -83,7 +124,7 @@ function proxyToBackend(req, res) {
   proxyReq.on('timeout', () => {
     proxyReq.destroy();
     if (!res.headersSent) {
-      res.writeHead(504, { 'Content-Type': 'application/json' });
+      res.writeHead(504, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ error: 'Backend request timed out' }));
     }
   });
@@ -91,12 +132,20 @@ function proxyToBackend(req, res) {
   proxyReq.on('error', (err) => {
     console.error(`[FRONTEND] Proxy error to backend: ${err.message}`);
     if (!res.headersSent) {
-      res.writeHead(502, { 'Content-Type': 'application/json' });
+      res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ error: 'Backend service unavailable', details: err.message }));
     }
   });
 
-  req.pipe(proxyReq);
+  if (req.readableEnded) {
+    if (req.body !== undefined && req.body !== null) {
+      const payload = typeof req.body === 'string' || Buffer.isBuffer(req.body) ? req.body : JSON.stringify(req.body);
+      proxyReq.write(payload);
+    }
+    proxyReq.end();
+  } else {
+    req.pipe(proxyReq);
+  }
 }
 
 function serveSafeStatic(res, rootDir, relPath) {
@@ -126,73 +175,79 @@ function serveSafeStatic(res, rootDir, relPath) {
   return true;
 }
 
-function createServer() {
-  return http.createServer((req, res) => {
-    const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-    const pathname = parsedUrl.pathname;
+function handleRequest(req, res) {
+  const parsedUrl = new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
+  const pathname = parsedUrl.pathname;
 
-    if (process.env.NODE_ENV !== 'test') {
-      console.log(`[FRONTEND] ${req.method} ${pathname}${parsedUrl.search}`);
-    }
+  if (process.env.NODE_ENV !== 'test') {
+    console.log(`[FRONTEND] ${req.method} ${pathname}${parsedUrl.search}`);
+  }
 
-    if (pathname.startsWith('/api')) {
-      proxyToBackend(req, res);
+  if (pathname.startsWith('/api/') || pathname === '/api') {
+    proxyToBackend(req, res);
+    return;
+  }
+
+  if (pathname.startsWith('/public/')) {
+    const rel = pathname.slice('/public/'.length);
+    if (serveSafeStatic(res, PUBLIC_DIR, rel)) {
       return;
     }
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('Asset not found');
+    return;
+  }
 
-    if (pathname.startsWith('/public/')) {
-      const rel = pathname.slice('/public/'.length);
-      if (serveSafeStatic(res, PUBLIC_DIR, rel)) {
+  const routeConfig = PAGE_ROUTES[pathname];
+  if (routeConfig) {
+    fs.readFile(routeConfig.file, 'utf8', (err, content) => {
+      if (err) {
+        res.writeHead(500, { 'Content-Type': 'text/plain' });
+        res.end('Error loading page: ' + err.message);
         return;
       }
-      res.writeHead(404, { 'Content-Type': 'text/plain' });
-      res.end('Asset not found');
-      return;
-    }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(enhanceHtml(content, routeConfig.title));
+    });
+    return;
+  }
 
-    const routeConfig = PAGE_ROUTES[pathname];
-    if (routeConfig) {
-      fs.readFile(routeConfig.file, 'utf8', (err, content) => {
-        if (err) {
-          res.writeHead(500, { 'Content-Type': 'text/plain' });
-          res.end('Error loading page: ' + err.message);
-          return;
-        }
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end(enhanceHtml(content, routeConfig.title));
-      });
-      return;
-    }
+  const trimmedPath = pathname.replace(/^\/+/, '');
+  if (trimmedPath && serveSafeStatic(res, BASE_DIR, trimmedPath)) {
+    return;
+  }
 
-    const trimmedPath = pathname.replace(/^\/+/, '');
-    if (trimmedPath && serveSafeStatic(res, BASE_DIR, trimmedPath)) {
-      return;
-    }
+  res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+  res.end(`
+    <!DOCTYPE html>
+    <html lang="en" class="dark">
+    <head><meta charset="utf-8"/><title>404 — FKN Route Not Found</title></head>
+    <body style="background:#0e141c;color:#dde3ee;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
+      <div style="text-align:center;max-width:480px;padding:2rem;background:#161c24;border-radius:12px;">
+        <p style="color:#00e5ff;font-family:monospace;font-size:12px;letter-spacing:2px;">SYS.NODE // 404 NOT FOUND</p>
+        <h1 style="margin:0.5rem 0;">Route Not Found</h1>
+        <p style="color:#bac9cc;font-size:14px;">The requested portal endpoint (${pathname}) does not exist.</p>
+        <a href="/home" style="display:inline-block;margin-top:1rem;padding:0.6rem 1.2rem;background:#00e5ff;color:#00363d;text-decoration:none;font-weight:700;border-radius:6px;">Return to Home Hub</a>
+      </div>
+    </body>
+    </html>
+  `);
+}
 
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(`
-      <!DOCTYPE html>
-      <html lang="en" class="dark">
-      <head><meta charset="utf-8"/><title>404 — FKN Route Not Found</title></head>
-      <body style="background:#0e141c;color:#dde3ee;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
-        <div style="text-align:center;max-width:480px;padding:2rem;background:#161c24;border-radius:12px;">
-          <p style="color:#00e5ff;font-family:monospace;font-size:12px;letter-spacing:2px;">SYS.NODE // 404 NOT FOUND</p>
-          <h1 style="margin:0.5rem 0;">Route Not Found</h1>
-          <p style="color:#bac9cc;font-size:14px;">The requested portal endpoint (${pathname}) does not exist.</p>
-          <a href="/home" style="display:inline-block;margin-top:1rem;padding:0.6rem 1.2rem;background:#00e5ff;color:#00363d;text-decoration:none;font-weight:700;border-radius:6px;">Return to Home Hub</a>
-        </div>
-      </body>
-      </html>
-    `);
-  });
+function createServer() {
+  return http.createServer(handleRequest);
 }
 
 if (require.main === module) {
   const server = createServer();
   server.listen(DEFAULT_PORT, '0.0.0.0', () => {
     console.log(`[FRONTEND] Server running on http://localhost:${DEFAULT_PORT}`);
-    console.log(`[FRONTEND] Proxying /api/* requests to backend on port ${BACKEND_PORT}`);
+    const target = getBackendTarget();
+    console.log(`[FRONTEND] Proxying /api/* requests to ${target.protocol}//${target.hostname}:${target.port}`);
   });
 }
 
-module.exports = { createServer, PAGE_ROUTES };
+handleRequest.createServer = createServer;
+handleRequest.handleRequest = handleRequest;
+handleRequest.PAGE_ROUTES = PAGE_ROUTES;
+module.exports = handleRequest;

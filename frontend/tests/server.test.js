@@ -5,10 +5,10 @@ const { PassThrough } = require('node:stream');
 process.env.NODE_ENV = 'test';
 
 const { createServer, PAGE_ROUTES } = require('../server');
+const vercelHandler = require('../api/app');
 
-function invokeFrontend(method, urlPath) {
+function invokeFrontend(method, urlPath, handlerFn = null) {
   return new Promise((resolve, reject) => {
-    const server = createServer();
     const req = new PassThrough();
     req.method = method;
     req.url = urlPath;
@@ -38,7 +38,12 @@ function invokeFrontend(method, urlPath) {
     res.on('data', (chunk) => chunks.push(chunk));
     res.on('error', reject);
 
-    server.emit('request', req, res);
+    if (handlerFn) {
+      handlerFn(req, res);
+    } else {
+      const server = createServer();
+      server.emit('request', req, res);
+    }
     req.end();
   });
 }
@@ -63,6 +68,27 @@ test('Public static JS and CSS assets are served cleanly', async () => {
   assert.equal(cssRes.statusCode, 200);
   assert.match(cssRes.headers['Content-Type'], /text\/css/);
   assert.match(cssRes.body, /fkn-high-contrast/);
+});
+
+test('Vercel serverless wrapper resolves direct and rewritten paths cleanly', async () => {
+  const rootRes = await invokeFrontend('GET', '/api/app.js?__fkn_path=', vercelHandler);
+  assert.equal(rootRes.statusCode, 200);
+  assert.match(rootRes.body, /Forensic Knowledge Network/);
+
+  const academyRes = await invokeFrontend('GET', '/api/app.js?__fkn_path=forensic-academy', vercelHandler);
+  assert.equal(academyRes.statusCode, 200);
+  assert.match(academyRes.body, /Forensic Knowledge Academy/);
+
+  const prevVercel = process.env.VERCEL;
+  process.env.VERCEL = '1';
+  try {
+    const apiRes = await invokeFrontend('GET', '/api/app.js?__fkn_path=api/health', vercelHandler);
+    assert.equal(apiRes.statusCode, 503);
+    assert.match(apiRes.body, /BACKEND_URL/);
+  } finally {
+    if (prevVercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = prevVercel;
+  }
 });
 
 test('Directory traversal and unknown routes return 404', async () => {

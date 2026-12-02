@@ -44,10 +44,15 @@ fn/
 ## 🚀 Quick Start
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v18+ recommended, zero external npm dependencies required)
+- [Node.js](https://nodejs.org/) (v18+ recommended)
+- MongoDB Atlas URI configured in `.env` (see `.env.example`)
 
-### Running Frontend and Backend Together
+### Setup & Running Together
 ```bash
+# Install backend dependencies (MongoDB driver)
+npm install --prefix backend
+
+# Launch both Backend (Atlas-connected) and Frontend together
 npm start
 ```
 
