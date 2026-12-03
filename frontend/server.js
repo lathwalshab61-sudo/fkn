@@ -65,6 +65,29 @@ function enhanceHtml(html, title) {
   return out;
 }
 
+function normalizeRequestUrl(req) {
+  const rawUrl = req.url || '/';
+  const parsed = new URL(rawUrl, `http://${req.headers?.host || 'localhost'}`);
+  const forwardedPath = parsed.searchParams.get('__fkn_path');
+
+  if (forwardedPath !== null) {
+    parsed.searchParams.delete('__fkn_path');
+    const qs = parsed.searchParams.toString();
+    const cleanPath = forwardedPath.replace(/^\/+/, '');
+    req.url = '/' + cleanPath + (qs ? `?${qs}` : '');
+    return new URL(req.url, `http://${req.headers?.host || 'localhost'}`);
+  }
+
+  if (parsed.pathname === '/api/app.js' || parsed.pathname === '/api/app' || parsed.pathname.startsWith('/api/app/')) {
+    const stripped = parsed.pathname.replace(/^\/api\/app(\.js)?/, '') || '/';
+    const qs = parsed.searchParams.toString();
+    req.url = (stripped.startsWith('/') ? stripped : '/' + stripped) + (qs ? `?${qs}` : '');
+    return new URL(req.url, `http://${req.headers?.host || 'localhost'}`);
+  }
+
+  return parsed;
+}
+
 function getBackendTarget() {
   const configured = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '').trim();
   if (configured) {
@@ -176,7 +199,7 @@ function serveSafeStatic(res, rootDir, relPath) {
 }
 
 function handleRequest(req, res) {
-  const parsedUrl = new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
+  const parsedUrl = normalizeRequestUrl(req);
   const pathname = parsedUrl.pathname;
 
   if (process.env.NODE_ENV !== 'test') {

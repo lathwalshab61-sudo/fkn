@@ -3,6 +3,9 @@
   "functions": {
     "api/app.js": {
       "includeFiles": "{stitch_forensic_knowledge_network_portal,public}/**"
+    },
+    "server.js": {
+      "includeFiles": "{stitch_forensic_knowledge_network_portal,public}/**"
     }
   },
   "rewrites": [
